@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Débit Réseau</string>
+    <string name="live_badge_active">INDICATEUR ACTIF</string>
+    <string name="live_badge_stopped">INDICATEUR ARRÊTÉ</string>
+    <string name="subtitle">Débit descendant et montant, en temps réel.</string>
+
+    <string name="preview_title">APERÇU EN DIRECT</string>
+    <string name="preview_down_label">Descendant</string>
+    <string name="preview_up_label">Montant</string>
+
+    <string name="enable_title">Notification de débit</string>
+    <string name="enable_subtitle">Icône ↓↑ près de l\'heure et débits en tête du volet</string>
+    <string name="enable_required_status">Autorisation requise — toucher pour activer les notifications</string>
+    <string name="enable_disabled_status">Notifications désactivées — toucher pour ouvrir les réglages</string>
+
+    <string name="overlay_title">Pastille flottante</string>
+    <string name="overlay_subtitle">Toujours visible en haut de l\'écran, par-dessus les applications</string>
+    <string name="overlay_card_a11y">Pastille flottante, Toujours visible en haut de l\'écran, par-dessus les applications</string>
+
+    <string name="settings_title">RÉGLAGES</string>
+    <string name="settings_frequency">Fréquence</string>
+    <string name="interval_caption_realtime">Temps réel</string>
+    <string name="interval_caption_balanced">Équilibré</string>
+    <string name="interval_caption_eco">Économe</string>
+    <string name="segment_1s">1 s</string>
+    <string name="segment_2s">2 s</string>
+    <string name="segment_5s">5 s</string>
+    <string name="seg_1s_desc">Fréquence : toutes les secondes, temps réel</string>
+    <string name="seg_2s_desc">Fréquence : toutes les 2 secondes, équilibré</string>
+    <string name="seg_5s_desc">Fréquence : toutes les 5 secondes, économe</string>
+
+    <string name="settings_unit">Unité</string>
+    <string name="unit_caption_bytes">Octets par seconde</string>
+    <string name="unit_caption_bits">Bits par seconde</string>
+    <string name="segment_bytes">Mo/s</string>
+    <string name="segment_bits">Mb/s</string>
+    <string name="seg_bytes_desc">Unité : mégaoctets par seconde</string>
+    <string name="seg_bits_desc">Unité : mégabits par seconde</string>
+
+    <string name="advanced_title">AVANCÉ</string>
+    <string name="autostart_title">Relancer au démarrage</string>
+    <string name="autostart_subtitle">Après un redémarrage du téléphone</string>
+    <string name="autostart_card_a11y">Relancer au démarrage, Après un redémarrage du téléphone</string>
+
+    <string name="notes_title_collapsed">Pourquoi seulement une icône ? ▾</string>
+    <string name="notes_title_expanded">Pourquoi seulement une icône ? ▴</string>
+    <string name="notes_a11y_show">Pourquoi seulement une icône ? Afficher les explications</string>
+    <string name="notes_a11y_hide">Pourquoi seulement une icône ? Masquer les explications</string>
+    <string name="info_clock">À côté de l\'heure, Android n\'autorise qu\'une icône ↓↑. Les chiffres s\'affichent en tête du volet des notifications ou, en option, dans la pastille flottante (déplaçable du doigt).</string>
+    <string name="info_battery">Aucune mesure écran éteint · aucun wakelock · aucune connexion Internet.</string>
+    <string name="footer">Sans publicité · Sans accès Internet · Version 1.8.1</string>
+
+    <!-- Accessibilité des états -->
+    <string name="a11y_state_on">Activé</string>
+    <string name="a11y_state_off">Désactivé</string>
+    <string name="a11y_selected">Sélectionné</string>
+    <string name="a11y_not_selected">Non sélectionné</string>
+    <string name="speed_measuring">Mesure…</string>
+
+    <string name="channel_name">Indicateur de débit</string>
+    <string name="channel_description">Notification épinglée en tête du volet, sans son ni vibration, affichant le débit descendant et montant.</string>
+    <string name="notif_title">Débit réseau</string>
+    <string name="notif_text">↓ %1$s · ↑ %2$s</string>
+    <string name="notif_hint">Actualisé toutes les %1$d s</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="arrow_down" translatable="false">↓</string>
+    <string name="arrow_up" translatable="false">↑</string>
+    <string name="speed_zero">0 o/s</string>
+
+    <string name="permission_denied_toast">Autorisez les notifications pour afficher l\'indicateur de débit.</string>
+    <string name="notifications_disabled_toast">Réactivez les notifications de l\'application pour afficher l\'indicateur.</string>
+    <string name="overlay_permission_denied_toast">Autorisez « Afficher par-dessus les autres applications » pour utiliser la pastille flottante.</string>
+</resources>

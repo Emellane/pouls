@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification sur volet sombre : accents pastel du thème « ardoise douce ». -->
+    <color name="notif_value">#F7F4FF</color>
+    <color name="notif_down">#9BDEF6</color>
+    <color name="notif_up">#FFB9A2</color>
+    <color name="notif_hint">#CDD4E8</color>
+</resources>

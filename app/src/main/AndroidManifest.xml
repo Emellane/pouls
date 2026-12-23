@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Service de premier plan : affiche l'indicateur en continu. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Android 13+ : afficher la notification de l'indicateur. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Relance facultative de l'indicateur après un redémarrage. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Pastille flottante optionnelle : afficher les débits par-dessus les autres applications.
+         Permission spéciale, accordée par l'utilisateur dans « Afficher par-dessus les autres applications ». -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Anti-tapjacking (Android 12+) : permet à l'écran de l'application de masquer les fenêtres
+         flottantes tierces (Window.setHideOverlayWindows). Permission normale, accordée d'office. -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+
+    <!--
+        Aucune permission réseau (INTERNET, ACCESS_NETWORK_STATE) n'est demandée :
+        l'application lit uniquement les compteurs de trafic locaux (TrafficStats).
+    -->
+
+    <!-- Permission interne de niveau « signature » : seules les applications signées avec
+         la même clé que nous (donc nous-mêmes) peuvent émettre la diffusion d'état interne. -->
+    <permission
+        android:name="fr.debitreseau.indicateur.permission.INTERNAL_STATE"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="fr.debitreseau.indicateur.permission.INTERNAL_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DebitReseau">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".SpeedService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Indicateur de débit réseau montant et descendant affiché en temps réel dans la barre de notifications" />
+        </service>
+
+        <!-- Non exporté : seules les diffusions protégées du système (BOOT_COMPLETED,
+             MY_PACKAGE_REPLACED) peuvent l'atteindre ; aucune application tierce ne peut le cibler. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

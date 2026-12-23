@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DebitReseau" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorPrimary">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <!-- Segment de sélecteur (fréquence, unité) : cible tactile de 48 dp minimum,
+         hauteur extensible pour suivre les grands caractères système. -->
+    <style name="SegmentPill">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/segment_min_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:foreground">@drawable/ripple_segment</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_segment</item>
+        <item name="android:paddingStart">@dimen/space_xs</item>
+        <item name="android:paddingTop">@dimen/space_sm</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+        <item name="android:paddingBottom">@dimen/space_sm</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

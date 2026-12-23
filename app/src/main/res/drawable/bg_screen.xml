@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond de l'écran : ardoise bleutée douce avec un halo discret en haut
+     et une lueur lavande pastel dans le coin supérieur droit. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg" />
+        </shape>
+    </item>
+    <item
+        android:height="460dp"
+        android:gravity="top">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/bg_halo_mid"
+                android:endColor="@color/bg_halo_end"
+                android:startColor="@color/bg_halo_top"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.9"
+                android:centerY="0.06"
+                android:endColor="#00C6B5FF"
+                android:gradientRadius="340dp"
+                android:startColor="#38C6B5FF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

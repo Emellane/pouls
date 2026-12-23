@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Écrans larges (tablettes, pliables) : marges latérales élargies pour limiter
+         la longueur des lignes de texte et l'étirement des cartes. -->
+    <dimen name="content_padding_h">80dp</dimen>
+</resources>

@@ -1,0 +1,21 @@
+# Build outputs and local tooling
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing secrets: never commit (keep an offline encrypted backup)
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+*.enc

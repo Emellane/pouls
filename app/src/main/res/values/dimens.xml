@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Espacements : échelle 4 / 8 / 12 / 16 / 20 / 28 dp -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_xxl">28dp</dimen>
+
+    <!-- Marges du contenu (élargies sur grands écrans dans values-sw600dp) -->
+    <dimen name="content_padding_h">20dp</dimen>
+    <dimen name="content_padding_top">18dp</dimen>
+    <dimen name="content_padding_bottom">@dimen/space_xxl</dimen>
+
+    <!-- Cibles tactiles et tailles de composants -->
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="segment_min_height">48dp</dimen>
+    <dimen name="icon_tile_size">38dp</dimen>
+    <dimen name="icon_tile_padding">9dp</dimen>
+    <dimen name="arrow_tile_size">22dp</dimen>
+    <dimen name="live_dot_size">7dp</dimen>
+
+    <!-- Rayons des formes -->
+    <dimen name="radius_card">26dp</dimen>
+    <dimen name="radius_control">16dp</dimen>
+    <dimen name="radius_tile">12dp</dimen>
+    <dimen name="radius_segment">12dp</dimen>
+    <dimen name="radius_pill">50dp</dimen>
+    <dimen name="radius_overlay">100dp</dimen>
+
+    <!-- Micro-libellés (en-têtes de section, légendes) -->
+    <dimen name="text_micro">12sp</dimen>
+</resources>

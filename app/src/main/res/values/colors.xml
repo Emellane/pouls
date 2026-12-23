@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème sombre unique « ardoise douce » (1.7) : base plus claire que le bleu nuit,
+         accents pastel (lavande, menthe, ciel, pêche) à contraste vérifié. -->
+    <color name="bg">#2A334A</color>
+    <color name="bg_halo_top">#465A90</color>
+    <color name="bg_halo_mid">#35435F</color>
+    <color name="bg_halo_end">#002A334A</color>
+
+    <color name="card_top">#3A4563</color>
+    <color name="card_bottom">#303A53</color>
+    <color name="card_stroke">#4E5E86</color>
+
+    <color name="text_primary">#F7F4FF</color>
+    <color name="text_secondary">#CDD4E8</color>
+    <color name="text_tertiary">#9EABCA</color>
+
+    <!-- Accents pastel : lavande (interface), menthe (point « temps réel »),
+         bleu ciel (descendant) et pêche (montant). -->
+    <color name="accent">#C6B5FF</color>
+    <color name="live_dot">#A8E6CF</color>
+    <color name="down">#9BDEF6</color>
+    <color name="up">#FFB9A2</color>
+    <color name="divider">#41506F</color>
+
+    <color name="pill_bg">#343F5C</color>
+    <color name="pill_stroke">#56678F</color>
+    <color name="icon_tile">#425175</color>
+
+    <color name="segment_track">#232C41</color>
+    <color name="segment_track_stroke">#44516F</color>
+    <color name="segment_selected">#56528C</color>
+    <color name="segment_selected_stroke">#A797F0</color>
+    <color name="segment_text_selected">#F7F3FF</color>
+
+    <!-- Pastille flottante : toujours sombre et légèrement translucide pour rester
+         lisible par-dessus n'importe quelle application. -->
+    <color name="overlay_bg_top">#F53A4665</color>
+    <color name="overlay_bg">#EE2B344B</color>
+    <color name="overlay_stroke">#8093C4</color>
+    <color name="overlay_down">#9BDEF6</color>
+    <color name="overlay_up">#FFB9A2</color>
+    <color name="overlay_text">#F7F4FF</color>
+
+    <!-- Notification (volet clair) : mêmes teintes que le thème, assombries pour garder
+         un contraste suffisant sur un fond clair. values-night/colors.xml fournit les
+         accents pastel pour un volet sombre. -->
+    <color name="notif_value">#2A344A</color>
+    <color name="notif_down">#1C6A92</color>
+    <color name="notif_up">#B0492D</color>
+    <color name="notif_hint">#56617E</color>
+</resources>
