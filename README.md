@@ -22,6 +22,8 @@ permissions), and **69 tests** (Robolectric restricted to tests).
 
 - **Ready-to-install APK**: [`dist/DebitReseau-1.8.1.apk`](dist/DebitReseau-1.8.1.apk) (~74.6 KB) —
   checksums in [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt)
+- **Showcase site**: [emellane.github.io/debit-reseau-indicator](https://emellane.github.io/debit-reseau-indicator/) —
+  design mockups, features, install steps and changelog
 - **Compatibility**: Android 8.0+ (API 26), targeting Android 16 (API 36)
 - **Zero third-party runtime dependencies**: no AndroidX, no external library (Robolectric
   only for tests); Kotlin + Android API
@@ -58,20 +60,20 @@ themed icons: [`docs/screenshots/launcher-icon.png`](docs/screenshots/launcher-i
 ### Showcase site
 
 A self-contained static showcase site (no build step, no dependency, no external request)
-lives in [`docs/`](docs/):
+is published with GitHub Pages at **<https://emellane.github.io/debit-reseau-indicator/>**
+and lives in [`docs/`](docs/):
 
 - [`docs/index.html`](docs/index.html) — design preview with lightbox, features, visual
   language, security, installation steps, changelog and download of the 1.8.1 APK;
 - [`docs/download/`](docs/download/) — a copy of the release APK and its
-  `SHA256SUMS.txt`, so the site works standalone when served from GitHub Pages;
+  `SHA256SUMS.txt`, so the site works standalone;
 - [`docs/screenshots/`](docs/screenshots/) — the design mockup images and icon;
 - [`docs/assets/`](docs/assets/) — hand-written CSS and JavaScript plus the local Roboto
   variable font (Apache 2.0, license and notice alongside), with no external request.
 
 Preview it locally by opening `docs/index.html` in a browser, or serve the folder:
 `python -m http.server --directory docs 8000` (then open `http://localhost:8000/`).
-The site is ready to be published with GitHub Pages using the `main` branch and the
-`/docs` folder.
+GitHub Pages serves the `main` branch from the `/docs` folder.
 
 ## Version history
 
