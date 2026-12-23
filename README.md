@@ -33,6 +33,46 @@ permissions), and **69 tests** (Robolectric restricted to tests).
   anti-tapjacking on Android 8–16, pill confined to usable areas, APK signature v2 + v3);
   automated ADB pentest tool [`tools/pentest-adb.ps1`](tools/pentest-adb.ps1)
 
+## Design preview (mockups)
+
+> **Design mockups, not device captures.** These images were rendered from the app's
+> real palette, layout tokens, strings and launcher icon vectors. Speeds, dates,
+> secondary notifications and the reading app behind the floating pill are illustrative.
+
+[![Design preview board: three phone mockups — app screen, notification shade and floating pill — in the soft slate pastel theme](docs/screenshots/design-preview.png)](docs/index.html)
+
+| App screen | Notification shade | Floating pill |
+|---|---|---|
+| <img src="docs/screenshots/app-main.png" width="230" alt="App screen mockup: active indicator badge, live download 12,4 Mo/s and upload 2,8 Mo/s with a mini-graph, notification and pill switches, frequency 1 s, unit Mo/s, restart on boot."> | <img src="docs/screenshots/notification-shade.png" width="230" alt="Notification shade mockup: silent Débit réseau card at the top of the shade showing 4,4 Ko/s down and 3,5 Ko/s up, with download, upload and Stop actions."> | <img src="docs/screenshots/floating-pill.png" width="230" alt="Floating pill mockup: translucent capsule with 1,2 Mo/s down and 23 Ko/s up floating over a reading app."> |
+
+| | |
+|---|---|
+| **01 App screen** | Live preview with tabular figures and a smoothed mini-graph, one-tap notification and pill switches, frequency and unit selectors, plus an Advanced section. |
+| **02 Notification shade** | The silent “Débit réseau” card sits as the first card at the top of the shade, with both speeds updated in place and a single Stop action. |
+| **03 Floating pill** | An optional translucent capsule above other apps. Drag it anywhere between the status bar and navigation bars; its position is remembered. |
+
+The launcher icon is a pixel mosaic of **225 pastel cubes** on a 15×15 grid (41 shades),
+with sky-blue ↓ download and peach ↑ upload arrows and a monochrome layer for Android 13+
+themed icons: [`docs/screenshots/launcher-icon.png`](docs/screenshots/launcher-icon.png).
+
+### Showcase site
+
+A self-contained static showcase site (no build step, no dependency, no external request)
+lives in [`docs/`](docs/):
+
+- [`docs/index.html`](docs/index.html) — design preview with lightbox, features, visual
+  language, security, installation steps, changelog and download of the 1.8.1 APK;
+- [`docs/download/`](docs/download/) — a copy of the release APK and its
+  `SHA256SUMS.txt`, so the site works standalone when served from GitHub Pages;
+- [`docs/screenshots/`](docs/screenshots/) — the design mockup images and icon;
+- [`docs/assets/`](docs/assets/) — hand-written CSS and JavaScript plus the local Roboto
+  variable font (Apache 2.0, license and notice alongside), with no external request.
+
+Preview it locally by opening `docs/index.html` in a browser, or serve the folder:
+`python -m http.server --directory docs 8000` (then open `http://localhost:8000/`).
+The site is ready to be published with GitHub Pages using the `main` branch and the
+`/docs` folder.
+
 ## Version history
 
 | Version | Changes |
