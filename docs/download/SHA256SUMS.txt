@@ -1,10 +1,10 @@
-# Distribution fingerprints - Debit Reseau 1.8.1
+# Distribution fingerprints - Pouls 1.9.0
 # Verify them before installing an APK received through another channel:
-#   Get-FileHash .\DebitReseau-1.8.1.apk -Algorithm SHA256
+#   Get-FileHash .\Pouls-1.9.0.apk -Algorithm SHA256
 
-[APK]  DebitReseau-1.8.1.apk
-Size (bytes)              : 76437
-SHA-256 (file)            : C9F3B8BB7295CAB775DA9AB9743DEF403D31994AB34EE3003A675E130B5DA4A6
+[APK]  Pouls-1.9.0.apk
+Size (bytes)              : 76457
+SHA-256 (file)            : F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45
 SHA-256 (certificate)     : cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91
 Certificate subject       : CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR
 Signature schemes         : v2 + v3

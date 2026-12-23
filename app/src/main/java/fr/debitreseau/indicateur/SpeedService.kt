@@ -343,7 +343,7 @@ class SpeedService : Service() {
             x = OverlayGeometry.initialX(prefs.overlayX, defaultX, overlayMaxX(view.measuredWidth))
             y = OverlayGeometry.initialY(prefs.overlayY, verticalBounds)
             windowAnimations = 0
-            title = "Debit reseau"
+            title = "Pouls"
         }
 
         view.setOnClickListener { openAppFromOverlay() }

@@ -5,6 +5,31 @@
   var header = doc.getElementById('siteHeader');
   var navToggle = doc.getElementById('navToggle');
   var navLinks = doc.getElementById('navLinks');
+  var isFrench = (doc.documentElement.lang || 'en').toLowerCase().indexOf('fr') === 0;
+  var TEXT = isFrench ? {
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+    copied: 'Copié',
+    copyFailed: 'Échec de la copie',
+    pressCtrlC: 'Appuyez sur Ctrl+C'
+  } : {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    copied: 'Copied',
+    copyFailed: 'Copy failed',
+    pressCtrlC: 'Press Ctrl+C'
+  };
+
+  /* Language switch: keep the current section when crossing pages */
+  var langSwitch = doc.querySelector('[data-lang-switch]');
+  function syncLangSwitch() {
+    if (!langSwitch) return;
+    var base = langSwitch.getAttribute('data-base-href') ||
+      (langSwitch.getAttribute('href') || '').split('#')[0];
+    langSwitch.setAttribute('href', base + (window.location.hash || ''));
+  }
+  syncLangSwitch();
+  window.addEventListener('hashchange', syncLangSwitch);
 
   /* Sticky header shadow */
   function onScroll() {
@@ -17,7 +42,7 @@
   if (navToggle && navLinks) {
     var setNav = function (open) {
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      navToggle.setAttribute('aria-label', open ? TEXT.closeMenu : TEXT.openMenu);
       navLinks.classList.toggle('is-open', open);
     };
 
@@ -37,7 +62,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 920) setNav(false);
+      if (window.getComputedStyle(navToggle).display === 'none') setNav(false);
     });
   }
 
@@ -82,7 +107,7 @@
 
     copyText(text).then(function () {
       btn.classList.add('is-copied');
-      if (label) label.textContent = 'Copied';
+      if (label) label.textContent = TEXT.copied;
       reset(1600);
     }).catch(function () {
       /* Fallback: select the copyable text so a manual Ctrl+C works. */
@@ -114,7 +139,7 @@
           selected = true;
         }
       }
-      if (label) label.textContent = selected ? 'Press Ctrl+C' : 'Copy failed';
+      if (label) label.textContent = selected ? TEXT.pressCtrlC : TEXT.copyFailed;
       reset(2600);
     });
   });

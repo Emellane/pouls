@@ -1,6 +1,6 @@
-# Débit Réseau — real-time download and upload speed
+# Pouls — the pulse of your network
 
-A lightweight, battery-efficient Android app that displays **download speed** (receive) and **upload speed** (send) in real time:
+**Pouls** is a lightweight, battery-efficient Android app that displays **download speed** (receive) and **upload speed** (send) in real time:
 
 - in a **persistent, silent notification**, pinned at the top of the notification shade,
   just below the clock and Quick Settings (with a small `↓↑` icon next to the time
@@ -18,12 +18,17 @@ permission messages, “Mesure…” (“Measuring…”) before the first readi
 (“Advanced”) section, and collapsible notes. **1.8.1** is an internal refactoring
 (“wave 2”) with **no functional change**: notification factory and day/night colors moved
 to resources, dedicated controllers (preview, indicator, graph, pill geometry,
-permissions), and **69 tests** (Robolectric restricted to tests).
+permissions), and **69 tests** (Robolectric restricted to tests). **1.9.0** is a
+**branding-only release**: the app, its notification and the showcase site become **Pouls**,
+with the tagline “Le pouls de votre réseau” (“The pulse of your network”). Only display
+strings, version metadata and assets changed: the package (`fr.debitreseau.indicateur`),
+permissions, signing key and 69 tests are unchanged, so 1.9.0 installs over 1.8.1.
 
-- **Ready-to-install APK**: [`dist/DebitReseau-1.8.1.apk`](dist/DebitReseau-1.8.1.apk) (~74.6 KB) —
+- **Ready-to-install APK**: [`dist/Pouls-1.9.0.apk`](dist/Pouls-1.9.0.apk) (~74.7 KB) —
   checksums in [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt)
-- **Showcase site**: [emellane.github.io/debit-reseau-indicator](https://emellane.github.io/debit-reseau-indicator/) —
-  design mockups, features, install steps and changelog
+- **Showcase site**: [emellane.github.io/pouls](https://emellane.github.io/pouls/) —
+  design mockups, features, install steps and changelog, in English by default with a
+  [French version](https://emellane.github.io/pouls/fr/)
 - **Compatibility**: Android 8.0+ (API 26), targeting Android 16 (API 36)
 - **Zero third-party runtime dependencies**: no AndroidX, no external library (Robolectric
   only for tests); Kotlin + Android API
@@ -45,12 +50,12 @@ permissions), and **69 tests** (Robolectric restricted to tests).
 
 | App screen | Notification shade | Floating pill |
 |---|---|---|
-| <img src="docs/screenshots/app-main.png" width="230" alt="App screen mockup: active indicator badge, live download 12,4 Mo/s and upload 2,8 Mo/s with a mini-graph, notification and pill switches, frequency 1 s, unit Mo/s, restart on boot."> | <img src="docs/screenshots/notification-shade.png" width="230" alt="Notification shade mockup: silent Débit réseau card at the top of the shade showing 4,4 Ko/s down and 3,5 Ko/s up, with download, upload and Stop actions."> | <img src="docs/screenshots/floating-pill.png" width="230" alt="Floating pill mockup: translucent capsule with 1,2 Mo/s down and 23 Ko/s up floating over a reading app."> |
+| <img src="docs/screenshots/app-main.png" width="230" alt="App screen mockup: Pouls header with active indicator badge, live download 12,4 Mo/s and upload 2,8 Mo/s with a mini-graph, notification and pill switches, frequency 1 s, unit Mo/s, restart on boot."> | <img src="docs/screenshots/notification-shade.png" width="230" alt="Notification shade mockup: silent Pouls card at the top of the shade showing 4,4 Ko/s down and 3,5 Ko/s up, with download, upload and Stop actions."> | <img src="docs/screenshots/floating-pill.png" width="230" alt="Floating pill mockup: translucent capsule with 1,2 Mo/s down and 23 Ko/s up floating over a reading app."> |
 
 | | |
 |---|---|
 | **01 App screen** | Live preview with tabular figures and a smoothed mini-graph, one-tap notification and pill switches, frequency and unit selectors, plus an Advanced section. |
-| **02 Notification shade** | The silent “Débit réseau” card sits as the first card at the top of the shade, with both speeds updated in place and a single Stop action. |
+| **02 Notification shade** | The silent “Pouls” card sits as the first card at the top of the shade, with both speeds updated in place and a single Stop action. |
 | **03 Floating pill** | An optional translucent capsule above other apps. Drag it anywhere between the status bar and navigation bars; its position is remembered. |
 
 The launcher icon is a pixel mosaic of **225 pastel cubes** on a 15×15 grid (41 shades),
@@ -60,11 +65,14 @@ themed icons: [`docs/screenshots/launcher-icon.png`](docs/screenshots/launcher-i
 ### Showcase site
 
 A self-contained static showcase site (no build step, no dependency, no external request)
-is published with GitHub Pages at **<https://emellane.github.io/debit-reseau-indicator/>**
-and lives in [`docs/`](docs/):
+is published with GitHub Pages at **<https://emellane.github.io/pouls/>** (French version:
+**<https://emellane.github.io/pouls/fr/>**) and lives in [`docs/`](docs/):
 
-- [`docs/index.html`](docs/index.html) — design preview with lightbox, features, visual
-  language, security, installation steps, changelog and download of the 1.8.1 APK;
+- [`docs/index.html`](docs/index.html) — English showcase (default): design preview with
+  lightbox, features, visual language, security, installation steps, changelog and
+  download of the 1.9.0 APK;
+- [`docs/fr/index.html`](docs/fr/index.html) — French version generated from the English
+  page, with the same sections and a language switch that keeps the current section;
 - [`docs/download/`](docs/download/) — a copy of the release APK and its
   `SHA256SUMS.txt`, so the site works standalone;
 - [`docs/screenshots/`](docs/screenshots/) — the design mockup images and icon;
@@ -79,6 +87,7 @@ GitHub Pages serves the `main` branch from the `/docs` folder.
 
 | Version | Changes |
 |---|---|
+| **1.9.0** | **Branding release — Pouls**: launcher label, notification title, floating-pill window title, in-app header/subtitle/footer and showcase site become **Pouls**, with the tagline “Le pouls de votre réseau” (“The pulse of your network”) and a new bilingual EN/FR site. Only display strings, version metadata and assets changed: package `fr.debitreseau.indicateur`, namespace, theme name, preferences file, notification channel IDs, permissions, hardened manifest, signing key/certificate (`CN=Debit Reseau`) and **69 tests** are unchanged — no functional change; installs over 1.8.1. |
 | **1.8.1** | **Internal refactoring (wave 2)**: extraction of `NotificationFactory` (channel and notification; notification colors moved to `values/colors.xml` and `values-night/colors.xml`), `IndicatorController` + `BootStartPolicy` (start and restart), `OverlayEnableFlow` (permission state machine, fixes the double start after notification permission is granted), `OverlayGeometry`/`OverlayDragState` (pill position and drag), `GraphBuffer` (mini-graph ring buffer), `PreviewController` (preview sampling), `bindCheckableCard`; renamed `indicatorRequested` while keeping the legacy SharedPreferences key `"enabled"`; **69 tests** (0 failures), Robolectric as a test dependency only; **no functional, permission, manifest, or signature change**. |
 | **1.8** | **Ergonomics and accessibility**: header badge driven by the real state (“INDICATEUR ACTIF” (“INDICATOR ON”) with a pulsing mint dot / “INDICATEUR ARRÊTÉ” (“INDICATOR OFF”) with a static dot), **“Notification de débit” (“Speed notification”) card placed first** and renamed, clickable cards announced as a **single switch** by TalkBack (`CheckableCardLayout`, checked state/`stateDescription` synchronized, visual switches hidden from accessibility), **48 dp** segments with full spoken descriptions (“Fréquence : toutes les 2 secondes, équilibré” — “Frequency: every 2 seconds, balanced”) and announced selected state, **persistent messages** when a permission is missing or notifications are turned off (Toasts kept), **“Mesure…” (“Measuring…”)** before the first reading (~350 ms), 12 sp micro-labels, `dimens.xml` **tokens** (spacing, radii, touch targets) and wider margins in `values-sw600dp`, a distinct **“Avancé” (“Advanced”)** section for “Relancer au démarrage” (“Restart on boot”), **collapsible notes** under “Pourquoi seulement une icône ?” (“Why only an icon?”), element heights that adapt to large system fonts. No new permission, no manifest change; 12 `filterTouchesWhenObscured` attributes (the 11 existing ones + the new card). |
 | **1.7** | **Pastel “soft slate” redesign and mosaic icon**: new soft dark palette (blue-slate background, pastel halos, cream/lavender text, **mint** accent for the real-time dot, **sky blue** for download, **peach** for upload, **lavender** for selection), notification variants recalibrated for night/day; **pixelated launcher icon** made of a mosaic of 225 small pastel cubes on a 15×15 grid (41 shades, slate joints) with sky-blue ↓ and peach ↑ arrows in 22 beveled cubes and a dedicated monochrome layer for Android 13+; **opening effects** (cold launch only, skipped if system animations are disabled): shade fade + slight zoom (~220 ms), staggered reveal of the 9 sections (~320 ms, 45 ms offset), mini-graph drawn from left to right (~650 ms, no allocation) and gentle pulse of the mint dot (stopped on pause). |
@@ -123,28 +132,28 @@ If your phone already offers a built-in speed indicator in its settings
 ## Installation
 
 > ⚠️ **Updating from 1.0, 1.1 or 1.2**: those versions were signed with the debug key;
-> versions 1.3 to 1.8.1 use a dedicated release key. Android refuses an update between two
+> versions 1.3 to 1.9.0 use a dedicated release key. Android refuses an update between two
 > different signatures: **uninstall the old version first** (the settings, which are not
-> sensitive, will be reset), then install 1.8.1. Subsequent installs
-> (1.3/1.4/1.5/1.6/1.7/1.8 → 1.8.1, then 1.8.1 → 1.9…) will work normally, without
-> uninstalling, as long as the same key is used.
+> sensitive, will be reset), then install 1.9.0. Subsequent installs
+> (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0, then 1.9.0 → later versions) will work normally,
+> without uninstalling, as long as the same key is used.
 
-1. Copy `dist/DebitReseau-1.8.1.apk` to the phone, then open it to install it
+1. Copy `dist/Pouls-1.9.0.apk` to the phone, then open it to install it
    (allow installs from this source if prompted).
    Or, with the phone connected over USB / paired wireless debugging:
 
    ```powershell
    adb uninstall fr.debitreseau.indicateur   # only if a 1.0–1.2 version is installed
-   adb install dist\DebitReseau-1.8.1.apk
+   adb install dist\Pouls-1.9.0.apk
    ```
 
    Optional integrity check before installing:
-   `Get-FileHash dist\DebitReseau-1.8.1.apk -Algorithm SHA256` must return
-   `C9F3B8BB7295CAB775DA9AB9743DEF403D31994AB34EE3003A675E130B5DA4A6` (see `dist/SHA256SUMS.txt`).
+   `Get-FileHash dist\Pouls-1.9.0.apk -Algorithm SHA256` must return
+   `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45` (see `dist/SHA256SUMS.txt`).
 
-2. Open **Débit Réseau**, enable the **“Notification de débit”** card,
+2. Open **Pouls**, enable the **“Notification de débit”** card,
    then accept the notification permission request (Android 13 and later).
-3. Pull the notification shade down: the **Débit réseau** card is at the top,
+3. Pull the notification shade down: the **Pouls** card is at the top,
    with both speeds updated in real time.
 4. For the floating pill: enable **“Pastille flottante”**, then allow
    **“Afficher par-dessus les autres applications”** (“Display over other apps”)
@@ -153,7 +162,9 @@ If your phone already offers a built-in speed indicator in its settings
 
 > The release APK is signed with a **dedicated RSA 4096 key** (`CN=Debit Reseau`,
 > SHA-256 certificate fingerprint `cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91`),
-> stored in `keystore/release.jks` (outside the repository). See the “Release signing” section.
+> stored in `keystore/release.jks` (outside the repository). The key and certificate subject
+> keep their historical `Debit Reseau` name; only the display name became Pouls. See the
+> “Release signing” section.
 
 ## App screen (pastel “soft slate” dark theme)
 
@@ -165,7 +176,7 @@ edge-to-edge mode handled with `WindowInsets`.
 
 | Element | Role |
 |---|---|
-| **Header** | **“INDICATEUR ACTIF”** (“INDICATOR ON”) badge with a mint dot that pulses gently when the indicator is running, or **“INDICATEUR ARRÊTÉ”** (“INDICATOR OFF”) with a dimmed static dot otherwise (driven by the real state, readable even with system animations off). Title “Débit Réseau”, short subtitle. |
+| **Header** | **“INDICATEUR ACTIF”** (“INDICATOR ON”) badge with a mint dot that pulses gently when the indicator is running, or **“INDICATEUR ARRÊTÉ”** (“INDICATOR OFF”) with a dimmed static dot otherwise (driven by the real state, readable even with system animations off). Title “Pouls”, subtitle “Le pouls de votre réseau” (“The pulse of your network”). |
 | **Notification de débit** (Speed notification) | **Primary action, placed before the preview.** Enables / disables the service, the notification and (as a consequence) the pill. Subtitle “Icône ↓↑ près de l'heure et débits en tête du volet” (“↓↑ icon next to the clock and speeds at the top of the shade”); if notification permission is missing or notifications are turned off, it becomes a persistent message (see below). The whole card is clickable with *ripple*; TalkBack announces it as a single switch, with synchronized checked state. |
 | **“Aperçu en direct” (Live preview) card** | Unit badge (`Mo/s` or `Mb/s`), pastel arrow tiles ↓ **Descendant** (Download, sky blue) and ↑ **Montant** (Upload, peach), large tabular figures (`tnum`, stable width), and a **mini-graph** of the last 40 samples: **smoothed** sky-blue and peach curves with gradient fill, discreet reference lines (25 / 50 / 75 %), baseline and a **glowing dot** on the most recent value. The scale rises immediately on a spike and then gradually eases back down (8 % per sample). Fed only while the app screen is visible; displays **“Mesure…”** (“Measuring…”) during the ~350 ms before the first reading. |
 | **Pastille flottante** (Floating pill) | Enables the pill at the top of the screen. Requests the “Display over other apps” permission, then notifications if needed, and enables the indicator if it was not already on. Clickable card with *ripple*, a single switch for TalkBack. |
@@ -257,7 +268,7 @@ themed icons via `mipmap-anydpi-v33`.
   are computed **once at the start of the gesture** (not on every move); the move uses
   bounded floating-point arithmetic, insensitive to large movements.
 - **Hidden on the app screen**: `MainActivity` enables `window.setHideOverlayWindows(true)`
-  (Android 12+) with the normal `HIDE_OVERLAY_WINDOWS` permission; while the Débit Réseau
+  (Android 12+) with the normal `HIDE_OVERLAY_WINDOWS` permission; while the Pouls
   screen is displayed, all non-system floating windows — including the pill — are hidden
   above it (anti-tapjacking). The pill reappears as soon as you leave the app.
 - **Confined to usable areas**: `overlayVerticalBounds()` bounds the vertical position
@@ -287,7 +298,7 @@ themed icons via `mipmap-anydpi-v33`.
 | **Pill at no extra cost** | It reuses the same two `TextView`s updated on each measurement; no sensor, no wake-up, no additional rendering when the screen is off. |
 | **Preview and mini-graph limited to the foreground** | Sampling and graph drawing start in `onResume()` and stop in `onPause()`. The graph only has 40 points and 2 curves, redrawn at the chosen frequency, with no allocation in `onDraw()` (paths, paints and gradients reused); the 1.7 reveal only adds a `canvas.save()` / `clipRect()` / `restoreToCount()`. |
 | **Opening effects with no lasting cost** | Fade, zoom and staggered reveal only last ~0.6 s at cold launch and are cancelled/reset as soon as `onPause()`; the mint dot pulse stops in `onPause()`; animations are skipped if the system disables them. No wakelock, no extra measurement loop, no permission. |
-| **APK of ~74.6 KB, no AndroidX** | No engine, no database, no periodic background wake-up. |
+| **APK of ~74.7 KB, no AndroidX** | No engine, no database, no periodic background wake-up. |
 
 The **Saver (5 s)** mode divides by five the number of measurements, notification updates
 and pill updates compared to Real-time mode (1 s).
@@ -295,10 +306,10 @@ and pill updates compared to Real-time mode (1 s).
 ## Internal workings
 
 ```text
-debit-reseau/
+pouls/
 ├── settings.gradle.kts, build.gradle.kts, gradle.properties
 ├── gradlew, gradlew.bat, gradle/wrapper/
-├── dist/DebitReseau-1.8.1.apk        ready-to-install release APK (signed v2 + v3, dedicated key)
+├── dist/Pouls-1.9.0.apk             ready-to-install release APK (signed v2 + v3, dedicated key)
 ├── dist/SHA256SUMS.txt               SHA-256 checksums of the APK and the signing certificate
 ├── SECURITY_AUDIT.md                 audit and aggressive pentest reports (2 campaigns, severities)
 ├── tools/pentest-adb.ps1             automated ADB pentest (T01–T09) + tools/pentest-results.txt
@@ -531,8 +542,8 @@ Notes:
   an ASCII path (junction) and stop any Gradle daemon started from the accented path:
 
   ```powershell
-  cmd /c mklink /J C:\dev\debit-reseau "C:\Users\<user>\Documents\Projet par défaut\debit-reseau"
-  cd C:\dev\debit-reseau
+  cmd /c mklink /J C:\dev\pouls "C:\Users\<user>\Documents\Projet par défaut\debit-reseau"
+  cd C:\dev\pouls
   .\gradlew.bat --stop
   .\gradlew.bat testDebugUnitTest
   ```
@@ -543,7 +554,8 @@ The release APK is **no longer signed with the debug key** (see `SECURITY_AUDIT.
 Signing uses a dedicated keystore:
 
 - `keystore/release.jks`: PKCS#12, alias `debit-reseau`, RSA 4096 bits, validity 10,000 days,
-  subject `CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR`;
+  subject `CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR` (historical
+  identifiers, kept unchanged by the Pouls branding);
 - `keystore.properties` (project root): `storeFile`, `storePassword`, `keyAlias`,
   `keyPassword`. The password is random (32 characters) and is not stored anywhere else.
 
@@ -574,23 +586,24 @@ without the key, no further update is possible.
 | Check | Result |
 |---|---|
 | `testDebugUnitTest` | **69 tests, 0 failures** — pure JUnit (52): `SpeedCalculatorTest` 12, `SpeedFormatterTest` 9, `AppPrefsTest` 3, `SecurityHygieneTest` 3, `OverlayGeometryTest` 5, `OverlayDragStateTest` 5, `GraphBufferTest` 7, `OverlayEnableFlowTest` 5, `BootStartPolicyTest` 3; Robolectric (17): `AppPrefsRobolectricTest` 4, `BootReceiverTest` 5, `CheckableCardLayoutTest` 4, `NotificationFactoryTest` 4 |
-| `lintDebug` / `lintVitalRelease` | **0 errors**; 9 remaining non-blocking warnings, unchanged in 1.8 and 1.8.1 (reading the `status_bar_height` system resource to position the pill, pill inflation without a parent, nested weights in notification layouts, monochrome icon declared only in v33) — the “unused `card` color”, “unused `overlay_bg` color” and “10 sp badge” warnings were fixed in 1.6 |
-| `assembleRelease` (R8 + resource shrinking) | **OK** with `compileSdk`/`targetSdk` **36** (Android 16) — 1.8.1 APK of **76,437 bytes** (`versionCode=10`, `versionName=1.8.1`, non-debuggable) |
+| `lintDebug` / `lintVitalRelease` | **0 errors**; 9 remaining non-blocking warnings, unchanged in 1.8, 1.8.1 and 1.9.0 (reading the `status_bar_height` system resource to position the pill, pill inflation without a parent, nested weights in notification layouts, monochrome icon declared only in v33) — the “unused `card` color”, “unused `overlay_bg` color” and “10 sp badge” warnings were fixed in 1.6 |
+| `assembleRelease` (R8 + resource shrinking) | **OK** with `compileSdk`/`targetSdk` **36** (Android 16) — 1.9.0 APK of **76,457 bytes** (`versionCode=11`, `versionName=1.9.0`, non-debuggable) |
 | Signature (`apksigner verify --verbose --print-certs`) | **OK**, schemes **v2 = true and v3 = true** (v1 = false); `CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR`; certificate SHA-256 `cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91` |
 | Alignment (`zipalign -c -P 16 4`) | **OK** |
-| Permissions of the final APK | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`, `HIDE_OVERLAY_WINDOWS`, `fr.debitreseau.indicateur.permission.INTERNAL_STATE` (signature) — no network permission; unchanged in 1.8 and 1.8.1 |
-| Hardened manifest (1.8, unchanged in 1.8.1) | `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` present; `BootReceiver exported=false`; `SpeedService exported=false`; `MainActivity exported=true` (launcher only); 0 providers; non-debuggable; `HIDE_OVERLAY_WINDOWS` declared; no dangerous attribute (`debuggable`, `testOnly`, `usesCleartextTraffic`, `grantUriPermissions`, `requestLegacyExternalStorage`, `directBootAware` absent); unchanged since 1.5 |
+| Permissions of the final APK | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`, `HIDE_OVERLAY_WINDOWS`, `fr.debitreseau.indicateur.permission.INTERNAL_STATE` (signature) — no network permission; unchanged in 1.8, 1.8.1 and 1.9.0 |
+| Hardened manifest (1.8, unchanged in 1.8.1 and 1.9.0) | `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` present; `BootReceiver exported=false`; `SpeedService exported=false`; `MainActivity exported=true` (launcher only); 0 providers; non-debuggable; `HIDE_OVERLAY_WINDOWS` declared; no dangerous attribute (`debuggable`, `testOnly`, `usesCleartextTraffic`, `grantUriPermissions`, `requestLegacyExternalStorage`, `directBootAware` absent); unchanged since 1.5 |
 | Lock screen (1.4) | Channel `debit_reseau_indicateur_v3` + notification in `VISIBILITY_PRIVATE`; old `v1`/`v2` channels deleted on start |
-| Anti-tapjacking (1.5) | API 31+: `window.setHideOverlayWindows(true)` + normal permission `HIDE_OVERLAY_WINDOWS`; API 26–30: `filterTouchesWhenObscured="true"` on the root and the interactive controls (**12 occurrences** in `activity_main.xml`, unchanged in 1.8.1) |
+| Anti-tapjacking (1.5) | API 31+: `window.setHideOverlayWindows(true)` + normal permission `HIDE_OVERLAY_WINDOWS`; API 26–30: `filterTouchesWhenObscured="true"` on the root and the interactive controls (**12 occurrences** in `activity_main.xml`, unchanged in 1.8.1 and 1.9.0) |
 | Confined pill (1.5) | `OverlayGeometry.verticalBounds()`: bounds between the bottom of the status bar/notch and the top of the navigation bar (placement, drag, remembered position, rotation) |
-| Offensive reconnaissance of the APK (1.8.1) | 42 entries, a single `classes.dex` (45,640 bytes, 568 extracted strings): **0 secret / URL / token / key / test class / WebView / native code**; no occurrence of Robolectric, AndroidX Test or JUnit in the archive; no `keystore`, `.jks`, `.properties` (apart from Gradle metadata), nor R8 mapping in the archive; no native library; `CheckableCardLayout` and `SpeedGraphView` kept in `aapt_rules.txt` for XML inflation |
+| Offensive reconnaissance of the APK (1.9.0) | 42 entries, a single `classes.dex` (45,632 bytes, 568 extracted strings): **0 secret / URL / token / key / test class / WebView / native code**; contains “Pouls” and no former brand string; no occurrence of Robolectric, AndroidX Test or JUnit in the archive; no `keystore`, `.jks`, `.properties` (apart from Gradle metadata), nor R8 mapping in the archive; no native library; `CheckableCardLayout` and `SpeedGraphView` kept in `aapt_rules.txt` for XML inflation |
 | 1.6 optimizations | `PendingIntent` and notification action cached (no more rebuilding per update), pill drag bounds computed once per gesture, text written only when it changes, allocation-free graph drawing in `onDraw()`, 2 unused resources removed |
 | 1.7 redesign and effects | Pastel “soft slate” palette (text contrast ≥ 4.5:1), 15×15 mosaic icon (225 cubes, 41 shades) + 22 beveled cubes + dedicated monochrome layer; opening effects on cold launch only, disabled if system animations are off, pulse stopped in `onPause()`, allocation-free graph in `onDraw()`, no new permission |
 | 1.8 ergonomics and accessibility | “Notification de débit” card first, header badge driven by the real state (pulsing dot only when active and visible), 3 `CheckableCardLayout` cards (switch role, `isChecked`, `stateDescription` “Activé”/“Désactivé” API 30+, full `contentDescription`, visual `Switch` hidden from accessibility), segments ≥ 48 dp without `singleLine` + spoken descriptions and selected state, persistent permission messages (Toasts kept), “Mesure…” before the first reading, 12 sp micro-labels, `dimens.xml` / `values-sw600dp` tokens, “Avancé” section, collapsible notes; tests raised to 69 in 1.8.1 (0 failures), lint 0 errors / 9 warnings unchanged; no new permission, manifest unchanged |
 | 1.8.1 internal refactoring | `NotificationFactory` (channel + notification, day/night colors in resources), `IndicatorController`/`BootStartPolicy`, `OverlayEnableFlow` (single start after notification permission), `OverlayGeometry`/`OverlayDragState`, `GraphBuffer`, `PreviewController`, `bindCheckableCard`; `indicatorRequested` with `"enabled"` key kept; Robolectric as a test dependency only (0 classes in the APK); no functional, permission, manifest or signature change |
-| Dynamic pentest tool | `tools/pentest-adb.ps1` (expected version 1.8.1): PowerShell syntax validated (0 errors), clean exit without a device (code 2); T01–T09 ready to run |
-| Distribution checksums | `dist/SHA256SUMS.txt`: APK 1.8.1 + certificate + subject + v2/v3 schemes |
-| SHA-256 of `dist/DebitReseau-1.8.1.apk` | `C9F3B8BB7295CAB775DA9AB9743DEF403D31994AB34EE3003A675E130B5DA4A6` |
+| 1.9.0 branding release | Display-name only: launcher label, notification title, floating-pill window title, app header/subtitle/footer and showcase site become **Pouls** (“Le pouls de votre réseau” / “The pulse of your network”); package `fr.debitreseau.indicateur`, namespace, theme name, preferences file, notification channel IDs, `INTERNAL_STATE` permission, 7 permissions, hardened manifest, 12 `filterTouchesWhenObscured` attributes, signing key/certificate subject and 69 tests unchanged; no functional change |
+| Dynamic pentest tool | `tools/pentest-adb.ps1` (expected version 1.9.0): PowerShell syntax validated (0 errors), clean exit without a device (code 2); T01–T09 ready to run |
+| Distribution checksums | `dist/SHA256SUMS.txt`: APK 1.9.0 + certificate + subject + v2/v3 schemes |
+| SHA-256 of `dist/Pouls-1.9.0.apk` | `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45` |
 | Audit and pentest | Full reports in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md): campaign 1 (SEC-01 to SEC-07), **aggressive pentest** (section 8: SEC-08 to SEC-14, CVSS severities, 1.5 fixes) — **0 critical or high vulnerability** |
 
 **Tests on a real device** (Samsung Galaxy A15 5G, SM-A156U1, Android 15 / One UI 7,
@@ -600,13 +613,13 @@ via wireless debugging):
   `SpeedService` in the foreground (`isForeground=true`, type `0x40000000` =
   `specialUse`); channel `debit_reseau_indicateur_v2` (`mImportance=3` DEFAULT,
   `mSound=null`, `mVibrationEnabled=false`, `mLights=false`, `mShowBadge=false`),
-  old importance-2 channel deleted. **Expanded shade**: the “Débit réseau” card
+  old importance-2 channel deleted. **Expanded shade**: the speed notification card
   is the **first card**, just below the time and date, and shows
   `↓ 4,4 Ko/s` and `↑ 3,5 Ko/s` (screenshot). The notification text changes
   every second (`↓ 134 Ko/s · ↑ 2,4 Ko/s` → `↓ 248 Ko/s · ↑ 5,6 Ko/s` →
   `↓ 1,2 Mo/s · ↑ 23,4 Ko/s`). The small `↓↑` icon is visible in the status bar,
   to the right of the time. App screen verified in dark theme (old 1.0/1.1 layout).
-- **Versions 1.2 to 1.8.1**: built, tested (69 tests in 1.8.1) and analyzed (lint, signature,
+- **Versions 1.2 to 1.9.0**: built, tested (69 tests in 1.8.1 and 1.9.0) and analyzed (lint, signature,
   permissions, manifest, content, decompilation) successfully. **Not yet installed on the
   phone**: wireless debugging pairing failed (expired pairing codes, TLS connection
   refused) at delivery time. Still to be validated on the device: the rendering of the
@@ -630,38 +643,42 @@ via wireless debugging):
   start/stop, notification permission request (single service start), pill (drag,
   rotation, remembered position), mini-graph, notification (day/night colors from
   resources), restart on boot and after update.
+- **1.9.0 non-regression** (branding only, no functional change expected): launcher label
+  “Pouls”, app header “Pouls” and subtitle “Le pouls de votre réseau”, notification title
+  “Pouls”, floating-pill window title “Pouls”, footer “Version 1.9.0”; the update installs
+  over 1.8.1 with the same signing key.
 - The emulator in this environment cannot start (no hypervisor driver, no administrator
   rights); visual tests go through the real phone.
 
 ## Troubleshooting
 
-- **Cannot install 1.8.1 over 1.0, 1.1 or 1.2** (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`
+- **Cannot install 1.9.0 over 1.0, 1.1 or 1.2** (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`
   or “App not installed”): the signatures differ (debug key → dedicated release key).
-  Uninstall the old version, then install 1.8.1. Subsequent updates
-  (1.3/1.4/1.5/1.6/1.7/1.8 → 1.8.1 and later) will work normally, without uninstalling.
+  Uninstall the old version, then install 1.9.0. Subsequent updates
+  (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0 and later) will work normally, without uninstalling.
 - **Speeds do not appear on the lock screen**: this is intentional (`v3` channel and
   `VISIBILITY_PRIVATE` notification). The system shows hidden content while the phone is
   locked; the values return as soon as it is unlocked.
 - **The floating pill disappears when I open the app**: this is also intentional
   (anti-tapjacking protection: `setHideOverlayWindows` hides all floating windows,
-  including ours, above the Débit Réseau screen). It reappears as soon as you leave the
+  including ours, above the Pouls screen). It reappears as soon as you leave the
   app or return to the home screen.
 - **The indicator disappears after a few minutes or after locking the phone**: some
   manufacturers (Xiaomi/HyperOS, Huawei/EMUI, Samsung One UI, Oppo, Vivo…) cut foreground
-  services. Open *Settings → Apps → Débit Réseau → Battery* and choose **Unrestricted** (or
+  services. Open *Settings → Apps → Pouls → Battery* and choose **Unrestricted** (or
   “Allow background activity”), and enable **Auto-start** if the option exists. On stock
   Android (Pixel, AOSP), no action is needed.
 - **I don't see the speeds at the top**: in the status bar, next to the time, Android 15
   only allows an icon (`↓↑`). The numbers are in the notification, at the top of the
   shade you get by pulling the screen down, or in the **floating pill** if enabled. Check
-  that the app's notifications are not turned off (*Settings → Apps → Débit Réseau →
+  that the app's notifications are not turned off (*Settings → Apps → Pouls →
   Notifications*) and that the **“Indicateur de débit”** (“Speed indicator”) channel has
   not been manually set to silent, which would send it back to “Silent notifications” at
   the very bottom of the shade.
-- **The floating pill does not appear**: check *Settings → Apps → Débit Réseau → Display
+- **The floating pill does not appear**: check *Settings → Apps → Pouls → Display
   over other apps* (or *Allow display over other apps*). On Android 15, if the option is
-  greyed out for an app installed outside the Play Store, open *Settings → Apps → Débit
-  Réseau*, the **⋮** menu at the top right → **Allow restricted settings**, then try
+  greyed out for an app installed outside the Play Store, open *Settings → Apps → Pouls*,
+  the **⋮** menu at the top right → **Allow restricted settings**, then try
   again. The pill only appears if the indicator is active (enabling the pill turns it on
   automatically) and cannot cover the status bar.
 - **The pill has been moved too high / too low**: it moves with your finger and always

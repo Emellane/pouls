@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pouls — le pouls de votre réseau, en temps réel</title>
+  <meta name="description" content="Pouls est un minuscule indicateur de débit Android, privé : débits descendant et montant en direct dans une notification silencieuse et une pastille flottante optionnelle. 74,7 Ko, sans publicité, sans autorisation Internet.">
+  <meta name="theme-color" content="#182033">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://emellane.github.io/pouls/fr/">
+  <meta property="og:title" content="Pouls — le pouls de votre réseau, en temps réel">
+  <meta property="og:description" content="Le pouls de votre réseau : débits descendant et montant en direct dans une notification silencieuse et une pastille flottante optionnelle. 74,7 Ko, Android 8+, sans publicité, sans autorisation Internet.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Emellane/pouls/main/docs/screenshots/design-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://emellane.github.io/pouls/">
+  <link rel="alternate" hreflang="fr" href="https://emellane.github.io/pouls/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://emellane.github.io/pouls/">
+  <link rel="icon" type="image/png" href="../screenshots/launcher-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap">
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="#top" aria-label="Pouls — accueil">
+          <img src="../screenshots/launcher-icon.png" alt="" width="36" height="36">
+          <span class="brand-text">
+            <span class="brand-name-text">Pouls</span>
+            <span class="brand-version">v1.9.0</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#preview">Aperçu</a></li>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#security">Sécurité</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#changelog">Nouveautés</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Langue">
+            <a href="../index.html" hreflang="en" lang="en" data-lang-switch data-base-href="../index.html" title="Read this page in English">EN</a>
+            <span class="is-current" lang="fr" aria-current="true">FR</span>
+          </div>
+          <a class="icon-link" href="https://github.com/Emellane/pouls" target="_blank" rel="noopener" aria-label="Pouls sur GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a class="btn btn-primary btn-sm" href="../download/Pouls-1.9.0.apk" download>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            Télécharger l’APK
+          </a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Version 1.9.0 · Android 8.0+ (API 26–36)</span>
+        <h1>Le débit réseau en temps réel, <span class="grad-text">là où vous posez les yeux.</span></h1>
+        <p class="hero-lede">
+          Le pouls de votre réseau. Pouls est un minuscule indicateur Android pour le
+          débit descendant et montant en direct&nbsp;: une notification silencieuse tout en
+          haut du volet, une pastille flottante optionnelle par-dessus les autres
+          applications et un seul écran sombre et serein. Sans publicité, sans traqueur,
+          sans autorisation Internet.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../download/Pouls-1.9.0.apk" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            Télécharger l’APK · 74,7 Ko
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Emellane/pouls" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            Voir le code source sur GitHub
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>APK signé v2 + v3</span>
+          <span aria-hidden="true">·</span>
+          <span class="hash">
+            SHA-256
+            <code>F45AB3B9…45406367573F9C45</code>
+            <button class="copy-btn" type="button" data-copy="F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45" aria-label="Copier la somme de contrôle SHA-256 complète">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+              <span>Copier</span>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <figure class="hero-art">
+        <div class="hero-frame">
+          <img src="../screenshots/design-preview.png" width="1600" height="900" alt="Planche d’aperçu design avec trois maquettes de téléphone : l’écran de l’application, le volet de notifications et la pastille flottante par-dessus une application de lecture.">
+        </div>
+        <figcaption class="hero-figcaption">Aperçu design — maquettes rendues à partir de la vraie palette, des vrais textes et des vecteurs de l’icône de lanceur de l’application, pas des captures d’appareil.</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div class="stats reveal" role="list" aria-label="Chiffres clés du projet">
+          <div class="stat" role="listitem"><strong>74,7 Ko</strong><span>APK de la version 1.9.0, 76&nbsp;457 octets</span></div>
+          <div class="stat" role="listitem"><strong>0</strong><span>Dépendance tierce à l’exécution</span></div>
+          <div class="stat" role="listitem"><strong>0</strong><span>Autorisation réseau — pas d’INTERNET</span></div>
+          <div class="stat" role="listitem"><strong>69</strong><span>Tests automatisés, tous au vert</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREVIEW ================= -->
+    <section class="section" id="preview">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Aperçu design</p>
+          <h2>Trois surfaces sereines. Un seul langage pastel.</h2>
+          <p class="section-lede">
+            L’écran de l’application reste sombre sur un fond bleu ardoise doux&nbsp;:
+            descendant bleu ciel, montant pêche, point vert menthe pour l’état actif et
+            sélection lavande. La notification suit le thème clair ou sombre de votre
+            système.
+          </p>
+        </div>
+
+        <div class="shots">
+          <article class="shot-card reveal">
+            <a class="shot-media" href="../screenshots/app-main.png" data-lightbox data-caption="Maquette de l’écran de l’application — illustration de design, pas une capture d’appareil. Les débits et les valeurs du graphique sont illustratifs." aria-label="Agrandir la maquette de l’écran de l’application">
+              <img src="../screenshots/app-main.png" width="1082" height="2562" loading="lazy" alt="Maquette de l’écran de l’application : badge indicateur actif, débits descendant et montant en direct avec un mini-graphique, interrupteurs de pastille flottante et de notification, sélecteurs de fréquence et d’unité.">
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>
+              </span>
+            </a>
+            <div class="shot-info">
+              <span class="shot-num">01</span>
+              <div>
+                <h3>Écran de l’application</h3>
+                <p>Aperçu en direct avec chiffres tabulaires et mini-graphique lissé, interrupteurs de notification et de pastille en un geste, sélecteurs de fréquence et d’unité, plus une section Avancé.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <a class="shot-media" href="../screenshots/notification-shade.png" data-lightbox data-caption="Maquette du volet de notifications — illustration de design, pas une capture d’appareil. Les notifications secondaires sont fictives." aria-label="Agrandir la maquette du volet de notifications">
+              <img src="../screenshots/notification-shade.png" width="1082" height="2402" loading="lazy" alt="Maquette du volet de notifications : horloge à 22:58, réglages rapides et carte de notification « Pouls » en tête affichant 4,4 Ko/s en descendant et 3,5 Ko/s en montant, avec un bouton Arrêter.">
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>
+              </span>
+            </a>
+            <div class="shot-info">
+              <span class="shot-num">02</span>
+              <div>
+                <h3>Volet de notifications</h3>
+                <p>La carte silencieuse «&nbsp;Pouls&nbsp;» s’affiche en première position, tout en haut du volet&nbsp;; les deux débits sont actualisés sur place et une seule action Arrêter est proposée.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <a class="shot-media" href="../screenshots/floating-pill.png" data-lightbox data-caption="Maquette de la pastille flottante — illustration de design, pas une capture d’appareil. L’application de lecture et les débits sont illustratifs." aria-label="Agrandir la maquette de la pastille flottante">
+              <img src="../screenshots/floating-pill.png" width="1082" height="2402" loading="lazy" alt="Maquette de la pastille flottante : une capsule sombre affichant 1,2 Mo/s en descendant et 23 Ko/s en montant flotte au-dessus d’une application de lecture claire, juste sous la barre d’état.">
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>
+              </span>
+            </a>
+            <div class="shot-info">
+              <span class="shot-num">03</span>
+              <div>
+                <h3>Pastille flottante</h3>
+                <p>Une capsule translucide optionnelle par-dessus les autres applications. Déplacez-la où vous voulez entre les barres d’état et de navigation&nbsp;; sa position est mémorisée.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout reveal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+          <p style="margin:0"><strong>Maquettes de design, pas des captures d’appareil.</strong> Toutes les images de cette page ont été rendues à partir de la vraie palette, des vrais jetons de mise en page, des vecteurs de l’icône de lanceur et des textes de l’application. Les débits, dates, notifications secondaires et l’application de lecture derrière la pastille sont des contenus illustratifs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section features-band" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Fonctionnalités</p>
+          <h2>Minuscule en surface. Minutieux sous le capot.</h2>
+          <p class="section-lede">
+            Tout ce qu’il faut pour lire votre connexion d’un coup d’œil, sans moteur,
+            sans base de données et sans réveil en arrière-plan.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="feature-icon t-sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-5 4 3 6-8 3 3"/><path d="M3 20h18"/></svg>
+            </span>
+            <h3>Aperçu en direct et mini-graphique</h3>
+            <p>Courbes lissées du descendant et du montant sur les 40 derniers échantillons, avec de discrètes lignes de référence et un point de tête lumineux. L’échelle bondit lors d’un pic, puis redescend en douceur.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon t-lav" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5 2 6H4c.5-1 2-2 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            </span>
+            <h3>Notification silencieuse et épinglée</h3>
+            <p>Une actualisation toutes les 1 s, 2 s ou 5 s dans la première carte du volet. Les débits sont masqués sur l’écran de verrouillage, et rien n’est mesuré quand l’écran est éteint.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon t-peach" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 12h3"/><path d="M15 12h1"/></svg>
+            </span>
+            <h3>Pastille flottante optionnelle</h3>
+            <p>Une capsule sombre et translucide par-dessus les autres applications, déplaçable du doigt et confinée entre les barres d’état et de navigation. Sa position est mémorisée et ne se perd jamais après une rotation.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon t-peer" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M4 9c2.5 1.4 5 2 8 2s5.5-.6 8-2"/><path d="M12 11v4l-4 6"/><path d="M12 15l4 6"/></svg>
+            </span>
+            <h3>Pensée pour l’accessibilité</h3>
+            <p>Les cartes sont annoncées comme des interrupteurs uniques par TalkBack, les segments font 48 dp avec des descriptions parlées complètes, les mises en page s’adaptent aux grandes polices et les effets d’ouverture respectent la réduction des animations.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon t-lav" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Privée par construction</h3>
+            <p>Aucune autorisation INTERNET, aucune publicité, aucune analyse d’audience, aucune sauvegarde cloud. La diffusion interne d’état est protégée par une autorisation de niveau signature que des tiers ne peuvent pas détenir.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon t-sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            </span>
+            <h3>Minuscule et économe en batterie</h3>
+            <p>Un APK de 74,7 Ko sans aucune dépendance tierce à l’exécution. Aucun wakelock, aucune alarme, aucune tâche de fond&nbsp;: juste deux compteurs de trafic du noyau lus par un simple handler.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY ================= -->
+    <section class="section" id="why">
+      <div class="wrap why-grid">
+        <div class="why-copy reveal">
+          <p class="eyebrow">Comment Android le permet</p>
+          <h2>Pourquoi une petite icône ↓↑ — et où vivent les chiffres.</h2>
+          <p>
+            Android 15 n’autorise pas les applications tierces à dessiner du texte dans la
+            barre d’état&nbsp;: la zone de l’horloge appartient à SystemUI. La seule chose
+            qu’une application peut ajouter à côté de l’heure est une petite icône de
+            notification, comme <code>↓↑</code>.
+          </p>
+          <p>
+            Pouls place donc les chiffres partout où Android le permet&nbsp;: dans
+            une notification épinglée tout en haut du volet, dans sa pastille flottante
+            optionnelle juste sous la barre d’état, et dans l’aperçu en direct de
+            l’application. Un appui sur la notification ou sur la pastille ouvre
+            l’application.
+          </p>
+          <ul class="why-points">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>
+              Les débits sont ceux de tout l’appareil — Wi-Fi, données mobiles et VPN — tels que rapportés par le noyau, pas application par application.
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>
+              Rien n’est mesuré écran éteint&nbsp;: aucun wakelock, aucune alarme, aucune tâche de fond.
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>
+              Choisissez octets par seconde (Mo/s) ou bits par seconde (Mb/s)&nbsp;; le mode Économe divise les mesures par cinq.
+            </li>
+          </ul>
+        </div>
+
+        <div class="diagram reveal" aria-label="Illustration de l’icône de barre d’état et de la disposition de la notification">
+          <div class="dg-label">Barre d’état — Android 15</div>
+          <div class="dg-status">
+            <span class="dg-clock">
+              22:58
+              <span class="dg-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5V16.5"/><path d="M4.2 12.9L8 16.7L11.8 12.9"/><path d="M16 19.5V7.5"/><path d="M12.2 11.1L16 7.3L19.8 11.1"/></svg>
+              </span>
+            </span>
+            <span class="dg-sys" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 8.8C7.8 3.9 16.2 3.9 21.5 8.8"/><path d="M6 12.5c3.4-3.3 8.6-3.3 12 0"/><circle cx="12" cy="17.2" r="1.9" fill="currentColor" stroke="none"/></svg>
+              <svg width="14" height="12" viewBox="0 0 20 16" fill="currentColor"><rect x="1" y="10" width="3" height="5" rx="0.8"/><rect x="5.8" y="7.2" width="3" height="7.8" rx="0.8"/><rect x="10.6" y="4.2" width="3" height="10.8" rx="0.8"/><rect x="15.4" y="1" width="3" height="14" rx="0.8" opacity=".45"/></svg>
+              <svg width="22" height="12" viewBox="0 0 28 14" fill="none"><rect x="1" y="1.4" width="22.5" height="11.2" rx="3.2" stroke="currentColor" stroke-opacity=".75" stroke-width="1.3"/><rect x="3" y="3.4" width="16.2" height="7.2" rx="1.6" fill="currentColor"/><path d="M25.2 4.6V9.4C26.4 9 27 8.1 27 7c0-1.1-.6-2-1.8-2.4Z" fill="currentColor" fill-opacity=".75"/></svg>
+            </span>
+          </div>
+          <div class="dg-tag">À côté de l’horloge, seule une petite icône trouve sa place</div>
+
+          <div class="dg-arrow" aria-hidden="true">
+            <svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6.5 13.5L12 19l5.5-5.5"/></svg>
+          </div>
+
+          <div class="dg-label">Notification — première carte en tête du volet</div>
+          <div class="dg-notif">
+            <div class="dg-nhead">
+              <span class="dg-app" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5V16.5"/><path d="M4.2 12.9L8 16.7L11.8 12.9"/><path d="M16 19.5V7.5"/><path d="M12.2 11.1L16 7.3L19.8 11.1"/></svg>
+              </span>
+              <span class="dg-title">Pouls</span>
+              <span class="dg-time">maintenant</span>
+            </div>
+            <div class="dg-values">
+              <span class="dg-val down"><span class="arr">↓</span>4,4&nbsp;Ko/s</span>
+              <span class="dg-val up"><span class="arr">↑</span>3,5&nbsp;Ko/s</span>
+            </div>
+            <div class="dg-hint">Actualisé toutes les 1 s</div>
+            <div class="dg-divider"></div>
+            <div class="dg-foot">
+              <span class="dg-stop">Arrêter</span>
+            </div>
+          </div>
+
+          <div class="dg-pill-row">
+            <div class="dg-pill-caption">En option&nbsp;: la pastille flottante par-dessus les autres applications, déplaçable et confinée aux zones utilisables.</div>
+            <div class="dg-pill" aria-hidden="true">
+              <span class="down">↓ 1,2&nbsp;Mo/s</span>
+              <span class="sep"></span>
+              <span class="up">↑ 23&nbsp;Ko/s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESIGN ================= -->
+    <section class="section" id="design">
+      <div class="wrap design-grid">
+        <div class="design-copy reveal">
+          <p class="eyebrow">Langage visuel</p>
+          <h2>Ardoise douce, lumière pastel.</h2>
+          <p>
+            Un seul thème sombre et serein, construit autour d’un fond bleu ardoise (#2A334A)
+            avec un halo vertical et une subtile lueur lavande. Les cartes utilisent un
+            dégradé ardoise et une fine bordure à 26 dp&nbsp;; les accents pastel portent du
+            sens plutôt que de la décoration.
+          </p>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch-chip" style="background:#2A334A"></div><span class="swatch-name">Ardoise profonde</span><span class="swatch-hex">#2A334A · fond</span></div>
+            <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(180deg,#3A4563,#303A53)"></div><span class="swatch-name">Carte ardoise</span><span class="swatch-hex">#3A4563 · surface</span></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#C6B5FF"></div><span class="swatch-name">Lavande</span><span class="swatch-hex">#C6B5FF · sélection</span></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#A8E6CF"></div><span class="swatch-name">Menthe</span><span class="swatch-hex">#A8E6CF · état actif</span></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#9BDEF6"></div><span class="swatch-name">Bleu ciel</span><span class="swatch-hex">#9BDEF6 · descendant</span></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#FFB9A2"></div><span class="swatch-name">Pêche</span><span class="swatch-hex">#FFB9A2 · montant</span></div>
+          </div>
+        </div>
+
+        <div class="icon-showcase reveal">
+          <img src="../screenshots/launcher-icon.png" width="512" height="512" loading="lazy" alt="Icône de lanceur en mosaïque : une grille de cubes pastel avec une flèche descendante bleu ciel et une flèche montante pêche, sur des joints ardoise.">
+          <h3>Une icône de lanceur en mosaïque de pixels</h3>
+          <p>
+            225 cubes pastel sur une grille de 15×15 aux joints ardoise, une flèche ↓ bleu
+            ciel et une flèche ↑ pêche faites de 22 cubes biseautés, plus une couche
+            monochrome dédiée aux icônes thématiques d’Android 13 et ultérieur.
+          </p>
+          <div class="icon-meta">
+            <span>Grille 15×15</span>
+            <span>225 cubes</span>
+            <span>41 nuances</span>
+            <span>Couche monochrome</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECURITY ================= -->
+    <section class="section security-band" id="security">
+      <div class="wrap">
+        <div class="security-head">
+          <div class="section-head reveal">
+            <p class="eyebrow">Sécurité et confidentialité</p>
+            <h2>Aucune autorisation réseau. Rien à fuiter.</h2>
+            <p class="section-lede">
+              Pouls a été écrit sans code réseau, puis durci au cours d’un audit
+              défensif et d’un test d’intrusion agressif couvrant Android 8 à Android 16.
+            </p>
+          </div>
+          <a class="btn btn-ghost reveal" href="https://github.com/Emellane/pouls/blob/main/SECURITY_AUDIT.md" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg>
+            Lire le rapport d’audit
+          </a>
+        </div>
+
+        <div class="security-grid">
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>
+            </span>
+            <h3>Zéro accès réseau</h3>
+            <p>Le manifeste ne demande jamais INTERNET. L’application ne peut ni envoyer ni recevoir de données&nbsp;; les débits et les réglages restent donc sur votre appareil.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v10c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0V7Z"/><path d="M12 7v10"/></svg>
+            </span>
+            <h3>Sauvegarde désactivée</h3>
+            <p>allowBackup=false, fullBackupContent=false et des règles exhaustives d’extraction de données&nbsp;: rien ne sort par la sauvegarde cloud, le transfert entre appareils ou adb backup.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg>
+            </span>
+            <h3>Clé de publication dédiée</h3>
+            <p>Signée par un certificat RSA 4096 dédié, avec les schémas de signature APK v2 et v3 et des empreintes SHA-256 publiées pour le fichier et le certificat.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <h3>Confidentialité sur l’écran verrouillé</h3>
+            <p>Les débits sont masqués tant que le téléphone est verrouillé, grâce à une notification à visibilité privée sur un canal v3 dédié.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Anti-tapjacking</h3>
+            <p>Les contrôles interactifs filtrent les touches lorsqu’ils sont masqués, les fenêtres de superposition sont cachées au-dessus de l’écran de l’application et la pastille reste dans les zones utilisables sur Android 8 à 16.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <span class="sec-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Internes protégés par signature</h3>
+            <p>La diffusion interne du service vers l’écran exige une autorisation de niveau signature définie par l’application, que les applications tierces ne peuvent pas détenir.</p>
+          </article>
+        </div>
+
+        <div class="sec-audit reveal">
+          <div class="sec-audit-copy">
+            <span class="shield" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h3>Audit indépendant et test d’intrusion agressif</h3>
+              <p>Constats, correctifs, étapes de vérification et outil automatisé de test d’intrusion ADB sont publiés dans le dépôt.</p>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/Emellane/pouls/blob/main/SECURITY_AUDIT.md" target="_blank" rel="noopener">Ouvrir SECURITY_AUDIT.md</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALL ================= -->
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Installation</p>
+          <h2>Opérationnel en moins d’une minute.</h2>
+          <p class="section-lede">
+            Installez l’APK de 74,7 Ko par sideload — sans compte, sans services Play Store
+            et sans accès réseau.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="reveal">
+            <ol class="steps">
+              <li>
+                <h3>Récupérer l’APK sur votre téléphone</h3>
+                <p>Téléchargez Pouls-1.9.0.apk, copiez-le sur l’appareil et ouvrez-le. Vous pouvez aussi l’installer par USB avec ADB depuis le panneau à droite.</p>
+              </li>
+              <li>
+                <h3>Activer l’indicateur</h3>
+                <p>Ouvrez Pouls et activez «&nbsp;Notification de débit&nbsp;». Sur Android 13 et ultérieur, acceptez la demande d’autorisation des notifications.</p>
+              </li>
+              <li>
+                <h3>Dérouler le volet</h3>
+                <p>La carte «&nbsp;Pouls&nbsp;» apparaît en tête de la liste des notifications, avec les débits descendant et montant actualisés en temps réel.</p>
+              </li>
+              <li>
+                <h3>Ajouter la pastille flottante (facultatif)</h3>
+                <p>Activez «&nbsp;Pastille flottante&nbsp;» et autorisez «&nbsp;Afficher par-dessus les autres applications&nbsp;». Si l’indicateur était désactivé, il est activé automatiquement.</p>
+              </li>
+            </ol>
+            <div class="callout warn reveal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3L12 4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+              <p style="margin:0"><strong>Vous mettez à jour depuis la 1.0, 1.1 ou 1.2&nbsp;?</strong> Ces versions étaient signées avec une clé de débogage. Désinstallez une fois l’ancienne application avant d’installer la 1.9.0&nbsp;; les mises à jour suivantes s’installent par-dessus.</p>
+            </div>
+          </div>
+
+          <aside class="download-panel reveal" aria-label="Téléchargement et vérification">
+            <div class="dl-file">
+              <span class="dl-file-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+              </span>
+              <div>
+                <div class="dl-file-name">Pouls-1.9.0.apk</div>
+                <div class="dl-file-meta">76&nbsp;457 octets · Android 8.0+ (API 26) · signé v2 + v3</div>
+              </div>
+            </div>
+
+            <a class="btn btn-primary" href="../download/Pouls-1.9.0.apk" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              Télécharger Pouls-1.9.0.apk
+            </a>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Vérifier sous Windows</span>
+                <button class="copy-btn" type="button" data-copy="Get-FileHash .\Pouls-1.9.0.apk -Algorithm SHA256" aria-label="Copier la commande de vérification">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+                  <span>Copier</span>
+                </button>
+              </div>
+              <pre><code><span class="tok-cmd">Get-FileHash</span> .\Pouls-1.9.0.apk <span class="tok-flag nobreak">-Algorithm</span> <span class="nobreak">SHA256</span>
+<span class="tok-comment">#&nbsp;F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45</span></code></pre>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Installer par USB</span>
+                <button class="copy-btn" type="button" data-copy="adb install .\Pouls-1.9.0.apk" aria-label="Copier la commande d’installation ADB">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+                  <span>Copier</span>
+                </button>
+              </div>
+              <pre><code><span class="tok-cmd">adb</span> install .\Pouls-1.9.0.apk</code></pre>
+            </div>
+
+            <div class="dl-hash">
+              <span>SHA-256 de l’APK</span>
+              <code>F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45</code>
+            </div>
+
+            <div class="dl-links">
+              <a href="../download/SHA256SUMS.txt" download>Télécharger SHA256SUMS.txt</a>
+              <a href="https://github.com/Emellane/pouls#installation" target="_blank" rel="noopener">Guide d’installation complet</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHANGELOG ================= -->
+    <section class="section features-band" id="changelog">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Nouveautés</p>
+          <h2>Onze versions, toujours sous 75 Ko.</h2>
+          <p class="section-lede">
+            Du premier indicateur à la version 1.9.0 actuelle, chaque version a conservé la
+            même empreinte minuscule et la même liste d’autorisations.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="release is-latest reveal">
+            <span class="rel-tag">1.9.0</span>
+            <div class="rel-body">
+              <h3>Le pouls de votre réseau <span class="rel-badge">Actuelle</span></h3>
+              <p>Version de marque uniquement&nbsp;: l’application, la notification, le libellé du lanceur et la vitrine deviennent «&nbsp;Pouls&nbsp;», avec l’accroche «&nbsp;Le pouls de votre réseau&nbsp;». Même paquet (<code>fr.debitreseau.indicateur</code>), mêmes autorisations, même clé de signature et mêmes 69 tests — aucun changement fonctionnel&nbsp;; s’installe par-dessus la 1.8.1.</p>
+            </div>
+          </li>
+          <li class="release reveal">
+            <span class="rel-tag">1.8.1</span>
+            <div class="rel-body">
+              <h3>Refactorisation interne (vague 2)</h3>
+              <p>Extraction des contrôleurs notification, indicateur, superposition, graphique et aperçu&nbsp;; couleurs de notification déplacées vers les ressources&nbsp;; 69 tests avec Robolectric limité aux tests. Aucun changement fonctionnel, d’autorisation, de manifeste ni de signature.</p>
+            </div>
+          </li>
+          <li class="release reveal">
+            <span class="rel-tag">1.8</span>
+            <div class="rel-body">
+              <h3>Ergonomie et accessibilité</h3>
+              <p>Badge d’état réel dans l’en-tête, cartes annoncées comme interrupteurs uniques par TalkBack, segments de 48 dp avec descriptions parlées, messages d’autorisation persistants, libellé «&nbsp;Mesure…&nbsp;», section Avancé et notes repliables.</p>
+            </div>
+          </li>
+          <li class="release reveal">
+            <span class="rel-tag">1.7</span>
+            <div class="rel-body">
+              <h3>Refonte pastel «&nbsp;ardoise douce&nbsp;»</h3>
+              <p>Icône de lanceur en mosaïque de 225 cubes, flèche ↓ bleu ciel et flèche ↑ pêche, variantes de notification pastel jour et nuit, couche monochrome et effets d’ouverture au lancement à froid.</p>
+            </div>
+          </li>
+          <li class="release reveal">
+            <span class="rel-tag">1.6</span>
+            <div class="rel-body">
+              <h3>Finition visuelle et optimisation</h3>
+              <p>Mini-graphique lissé avec remplissage en dégradé, points de tête lumineux et lignes de référence, tuiles de flèches colorées, chiffres tabulaires, plus mise en cache des PendingIntent et des actions de notification.</p>
+            </div>
+          </li>
+          <li class="release reveal">
+            <span class="rel-tag">1.5</span>
+            <div class="rel-body">
+              <h3>Test d’intrusion agressif</h3>
+              <p>Renforcement anti-tapjacking sur Android 8 à 11, pastille flottante confinée entre les barres système, signature APK v2 + v3 et publication de l’outil automatisé de test d’intrusion ADB.</p>
+            </div>
+          </li>
+        </ol>
+
+        <details class="older-releases reveal">
+          <summary>Versions antérieures (1.0 – 1.4)</summary>
+          <ul class="older-list">
+            <li><strong>1.4</strong> — Débits masqués sur l’écran de verrouillage, anti-tapjacking setHideOverlayWindows, cible Android 16, sommes de contrôle de distribution et sauvegarde chiffrée de la clé.</li>
+            <li><strong>1.3</strong> — Sauvegarde désactivée, diffusion interne protégée par signature, récepteur de démarrage non exporté et clé de publication RSA 4096 dédiée.</li>
+            <li><strong>1.2</strong> — Un seul thème sombre épuré, carte d’aperçu en direct avec mini-graphique, sélecteurs segmentés et pastille flottante optionnelle déplaçable.</li>
+            <li><strong>1.1</strong> — Notification déplacée en tête du volet (importance normale, toujours silencieuse).</li>
+            <li><strong>1.0</strong> — Version initiale&nbsp;: indicateur en temps réel, aperçu, réglages de fréquence et d’unité, relance au démarrage.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section" aria-labelledby="cta-title" style="padding-bottom: 72px">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2 id="cta-title">Votre débit, toujours sous les yeux.<br>Rien d’autre ne quitte votre téléphone.</h2>
+            <p>Téléchargez Pouls 1.9.0 — 74,7 Ko, Android 8.0+, sans publicité et sans autorisation Internet.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../download/Pouls-1.9.0.apk" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              Télécharger l’APK
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Emellane/pouls" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              Voir sur GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Pouls — retour en haut">
+            <img src="../screenshots/launcher-icon.png" alt="" width="36" height="36">
+            <span class="brand-text"><span class="brand-name-text">Pouls</span></span>
+          </a>
+          <p>Le pouls de votre réseau. Un minuscule indicateur de débit réseau pour Android, respectueux de votre vie privée&nbsp;: débits descendant et montant en direct dans une notification silencieuse et une pastille flottante optionnelle.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explorer</h3>
+          <ul>
+            <li><a href="#preview">Aperçu design</a></li>
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#design">Langage visuel</a></li>
+            <li><a href="#security">Sécurité</a></li>
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#changelog">Nouveautés</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Dépôt</h3>
+          <ul>
+            <li><a href="https://github.com/Emellane/pouls" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/Emellane/pouls/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
+            <li><a href="https://github.com/Emellane/pouls/blob/main/SECURITY_AUDIT.md" target="_blank" rel="noopener">Audit de sécurité</a></li>
+            <li><a href="https://github.com/Emellane/pouls/blob/main/tools/pentest-adb.ps1" target="_blank" rel="noopener">Outil de test d’intrusion ADB</a></li>
+            <li><a href="https://github.com/Emellane/pouls/issues" target="_blank" rel="noopener">Signaler un problème</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-note-col">
+          <div class="footer-note">
+            <strong>À propos des visuels&nbsp;:</strong> les images de cette page sont des maquettes
+            de design rendues à partir de la vraie palette, des vrais jetons de mise en page, des
+            vecteurs de l’icône de lanceur et des textes de l’application — pas des captures
+            d’appareil. L’interface de l’application est en français&nbsp;; cette page aussi.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Pouls · Conçu avec Kotlin et les API Android.</span>
+        <span class="lang-note">Maquette de design · Pas une capture d’appareil · Aucun traqueur sur cette page</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Agrandissement des maquettes">
+    <form method="dialog">
+      <button class="lightbox-close" type="submit" aria-label="Fermer l’aperçu">×</button>
+    </form>
+    <img id="lightboxImg" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </dialog>
+</body>
+</html>
