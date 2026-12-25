@@ -62,6 +62,7 @@ class MainActivity : Activity() {
     private lateinit var previewUp: TextView
     private lateinit var enableStatus: TextView
     private lateinit var badgeText: TextView
+    private lateinit var footerText: TextView
     private lateinit var notesToggle: TextView
     private lateinit var notesBody: View
     private lateinit var rootView: ScrollView
@@ -201,9 +202,20 @@ class MainActivity : Activity() {
         previewDown = findViewById(R.id.preview_down)
         previewUp = findViewById(R.id.preview_up)
         enableStatus = findViewById(R.id.enable_status)
+        footerText = findViewById(R.id.footer)
         notesToggle = findViewById(R.id.notes_toggle)
         notesBody = findViewById(R.id.notes_body)
+        footerText.text = getString(R.string.footer, appVersionName())
     }
+
+    @Suppress("DEPRECATION")
+    private fun appVersionName(): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+                .versionName.orEmpty()
+        } else {
+            packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+        }
 
     /** Branche une carte cliquable sur son interrupteur et synchronise l'état coché (TalkBack). */
     private fun bindCheckableCard(

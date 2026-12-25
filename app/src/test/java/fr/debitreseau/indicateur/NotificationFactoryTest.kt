@@ -69,7 +69,7 @@ class NotificationFactoryTest {
         assertEquals(Notification.VISIBILITY_PRIVATE, notification.visibility)
         assertEquals(Notification.CATEGORY_STATUS, notification.category)
         assertEquals(
-            context.getString(R.string.notif_title),
+            "Pouls",
             notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString(),
         )
         assertEquals(

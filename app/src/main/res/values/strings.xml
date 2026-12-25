@@ -49,7 +49,7 @@
     <string name="notes_a11y_hide">Pourquoi seulement une icône ? Masquer les explications</string>
     <string name="info_clock">À côté de l\'heure, Android n\'autorise qu\'une icône ↓↑. Les chiffres s\'affichent en tête du volet des notifications ou, en option, dans la pastille flottante (déplaçable du doigt).</string>
     <string name="info_battery">Aucune mesure écran éteint · aucun wakelock · aucune connexion Internet.</string>
-    <string name="footer">Sans publicité · Sans accès Internet · Version 1.9.0</string>
+    <string name="footer">Sans publicité · Sans accès Internet · Version %1$s</string>
 
     <!-- Accessibilité des états -->
     <string name="a11y_state_on">Activé</string>

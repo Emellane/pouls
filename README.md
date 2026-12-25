@@ -21,10 +21,14 @@ to resources, dedicated controllers (preview, indicator, graph, pill geometry,
 permissions), and **69 tests** (Robolectric restricted to tests). **1.9.0** is a
 **branding-only release**: the app, its notification and the showcase site become **Pouls**,
 with the tagline “Le pouls de votre réseau” (“The pulse of your network”). Only display
-strings, version metadata and assets changed: the package (`fr.debitreseau.indicateur`),
-permissions, signing key and 69 tests are unchanged, so 1.9.0 installs over 1.8.1.
+strings, version metadata and assets changed, so 1.9.0 installs over 1.8.1. **1.9.1** is a
+maintenance release with review corrections: the full SHA-256 is shown in the hero, language
+switching uses canonical URLs, French labels are aligned, the floating-pill title comes from
+`app_name` and the footer version from the installed package; branding tests and a
+showcase/checksum checker bring the suite to **70 tests**. Package, permissions, manifest,
+signing key and security model are unchanged, so 1.9.1 installs over 1.9.0.
 
-- **Ready-to-install APK**: [`dist/Pouls-1.9.0.apk`](dist/Pouls-1.9.0.apk) (~74.7 KB) —
+- **Ready-to-install APK**: [`dist/Pouls-1.9.1.apk`](dist/Pouls-1.9.1.apk) (~75.0 KB) —
   checksums in [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt)
 - **Showcase site**: [emellane.github.io/pouls](https://emellane.github.io/pouls/) —
   design mockups, features, install steps and changelog, in English by default with a
@@ -70,9 +74,9 @@ is published with GitHub Pages at **<https://emellane.github.io/pouls/>** (Frenc
 
 - [`docs/index.html`](docs/index.html) — English showcase (default): design preview with
   lightbox, features, visual language, security, installation steps, changelog and
-  download of the 1.9.0 APK;
-- [`docs/fr/index.html`](docs/fr/index.html) — French version generated from the English
-  page, with the same sections and a language switch that keeps the current section;
+  download of the 1.9.1 APK;
+- [`docs/fr/index.html`](docs/fr/index.html) — French version mirroring the English page
+  section for section, with a language switch that keeps the current section;
 - [`docs/download/`](docs/download/) — a copy of the release APK and its
   `SHA256SUMS.txt`, so the site works standalone;
 - [`docs/screenshots/`](docs/screenshots/) — the design mockup images and icon;
@@ -83,10 +87,18 @@ Preview it locally by opening `docs/index.html` in a browser, or serve the folde
 `python -m http.server --directory docs 8000` (then open `http://localhost:8000/`).
 GitHub Pages serves the `main` branch from the `/docs` folder.
 
+Before publishing, validate section parity, local links/assets, language-switch URLs
+and APK/checksum consistency with the standard-library checker:
+
+```powershell
+python tools\check_showcase.py
+```
+
 ## Version history
 
 | Version | Changes |
 |---|---|
+| **1.9.1** | **Maintenance release - review corrections**: full SHA-256 shown in both showcase heroes (clipboard fallback), canonical `fr/` and `../` language-switch links, aligned French "pastille flottante" glossary, floating-pill title from `R.string.app_name`, footer built from the installed `versionName` via `R.string.footer` (`Version %1$s`), `BrandingTest` + literal "Pouls" notification-title assertion, and `tools/check_showcase.py`. **70 tests** (52 JUnit + 18 Robolectric); package `fr.debitreseau.indicateur`, namespace, theme name, preferences file, notification channel IDs, permissions, manifest and signing key unchanged; installs over 1.9.0. |
 | **1.9.0** | **Branding release — Pouls**: launcher label, notification title, floating-pill window title, in-app header/subtitle/footer and showcase site become **Pouls**, with the tagline “Le pouls de votre réseau” (“The pulse of your network”) and a new bilingual EN/FR site. Only display strings, version metadata and assets changed: package `fr.debitreseau.indicateur`, namespace, theme name, preferences file, notification channel IDs, permissions, hardened manifest, signing key/certificate (`CN=Debit Reseau`) and **69 tests** are unchanged — no functional change; installs over 1.8.1. |
 | **1.8.1** | **Internal refactoring (wave 2)**: extraction of `NotificationFactory` (channel and notification; notification colors moved to `values/colors.xml` and `values-night/colors.xml`), `IndicatorController` + `BootStartPolicy` (start and restart), `OverlayEnableFlow` (permission state machine, fixes the double start after notification permission is granted), `OverlayGeometry`/`OverlayDragState` (pill position and drag), `GraphBuffer` (mini-graph ring buffer), `PreviewController` (preview sampling), `bindCheckableCard`; renamed `indicatorRequested` while keeping the legacy SharedPreferences key `"enabled"`; **69 tests** (0 failures), Robolectric as a test dependency only; **no functional, permission, manifest, or signature change**. |
 | **1.8** | **Ergonomics and accessibility**: header badge driven by the real state (“INDICATEUR ACTIF” (“INDICATOR ON”) with a pulsing mint dot / “INDICATEUR ARRÊTÉ” (“INDICATOR OFF”) with a static dot), **“Notification de débit” (“Speed notification”) card placed first** and renamed, clickable cards announced as a **single switch** by TalkBack (`CheckableCardLayout`, checked state/`stateDescription` synchronized, visual switches hidden from accessibility), **48 dp** segments with full spoken descriptions (“Fréquence : toutes les 2 secondes, équilibré” — “Frequency: every 2 seconds, balanced”) and announced selected state, **persistent messages** when a permission is missing or notifications are turned off (Toasts kept), **“Mesure…” (“Measuring…”)** before the first reading (~350 ms), 12 sp micro-labels, `dimens.xml` **tokens** (spacing, radii, touch targets) and wider margins in `values-sw600dp`, a distinct **“Avancé” (“Advanced”)** section for “Relancer au démarrage” (“Restart on boot”), **collapsible notes** under “Pourquoi seulement une icône ?” (“Why only an icon?”), element heights that adapt to large system fonts. No new permission, no manifest change; 12 `filterTouchesWhenObscured` attributes (the 11 existing ones + the new card). |
@@ -132,24 +144,24 @@ If your phone already offers a built-in speed indicator in its settings
 ## Installation
 
 > ⚠️ **Updating from 1.0, 1.1 or 1.2**: those versions were signed with the debug key;
-> versions 1.3 to 1.9.0 use a dedicated release key. Android refuses an update between two
+> versions 1.3 to 1.9.1 use a dedicated release key. Android refuses an update between two
 > different signatures: **uninstall the old version first** (the settings, which are not
-> sensitive, will be reset), then install 1.9.0. Subsequent installs
-> (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0, then 1.9.0 → later versions) will work normally,
+> sensitive, will be reset), then install 1.9.1. Subsequent installs
+> (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0 → 1.9.1, then later versions) will work normally,
 > without uninstalling, as long as the same key is used.
 
-1. Copy `dist/Pouls-1.9.0.apk` to the phone, then open it to install it
+1. Copy `dist/Pouls-1.9.1.apk` to the phone, then open it to install it
    (allow installs from this source if prompted).
    Or, with the phone connected over USB / paired wireless debugging:
 
    ```powershell
    adb uninstall fr.debitreseau.indicateur   # only if a 1.0–1.2 version is installed
-   adb install dist\Pouls-1.9.0.apk
+   adb install dist\Pouls-1.9.1.apk
    ```
 
    Optional integrity check before installing:
-   `Get-FileHash dist\Pouls-1.9.0.apk -Algorithm SHA256` must return
-   `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45` (see `dist/SHA256SUMS.txt`).
+   `Get-FileHash dist\Pouls-1.9.1.apk -Algorithm SHA256` must return
+   `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684` (see `dist/SHA256SUMS.txt`).
 
 2. Open **Pouls**, enable the **“Notification de débit”** card,
    then accept the notification permission request (Android 13 and later).
@@ -298,7 +310,7 @@ themed icons via `mipmap-anydpi-v33`.
 | **Pill at no extra cost** | It reuses the same two `TextView`s updated on each measurement; no sensor, no wake-up, no additional rendering when the screen is off. |
 | **Preview and mini-graph limited to the foreground** | Sampling and graph drawing start in `onResume()` and stop in `onPause()`. The graph only has 40 points and 2 curves, redrawn at the chosen frequency, with no allocation in `onDraw()` (paths, paints and gradients reused); the 1.7 reveal only adds a `canvas.save()` / `clipRect()` / `restoreToCount()`. |
 | **Opening effects with no lasting cost** | Fade, zoom and staggered reveal only last ~0.6 s at cold launch and are cancelled/reset as soon as `onPause()`; the mint dot pulse stops in `onPause()`; animations are skipped if the system disables them. No wakelock, no extra measurement loop, no permission. |
-| **APK of ~74.7 KB, no AndroidX** | No engine, no database, no periodic background wake-up. |
+| **APK of ~75.0 KB, no AndroidX** | No engine, no database, no periodic background wake-up. |
 
 The **Saver (5 s)** mode divides by five the number of measurements, notification updates
 and pill updates compared to Real-time mode (1 s).
@@ -309,10 +321,11 @@ and pill updates compared to Real-time mode (1 s).
 pouls/
 ├── settings.gradle.kts, build.gradle.kts, gradle.properties
 ├── gradlew, gradlew.bat, gradle/wrapper/
-├── dist/Pouls-1.9.0.apk             ready-to-install release APK (signed v2 + v3, dedicated key)
+├── dist/Pouls-1.9.1.apk             ready-to-install release APK (signed v2 + v3, dedicated key)
 ├── dist/SHA256SUMS.txt               SHA-256 checksums of the APK and the signing certificate
 ├── SECURITY_AUDIT.md                 audit and aggressive pentest reports (2 campaigns, severities)
 ├── tools/pentest-adb.ps1             automated ADB pentest (T01–T09) + tools/pentest-results.txt
+├── tools/check_showcase.py           bilingual showcase and APK/checksum consistency checker
 ├── keystore/release.jks              dedicated release signing key (outside the repo, back it up)
 ├── keystore.properties               signing secrets (outside the repo, back them up)
 └── app/
@@ -363,11 +376,12 @@ pouls/
             ├── AppPrefsRobolectricTest.kt  4 Robolectric tests
             ├── BootReceiverTest.kt         5 Robolectric tests
             ├── CheckableCardLayoutTest.kt  4 Robolectric tests
-            └── NotificationFactoryTest.kt  4 Robolectric tests
+            ├── NotificationFactoryTest.kt  4 Robolectric tests
+            └── BrandingTest.kt             1 Robolectric test
 ```
 
-**69 unit tests** in total: 52 pure JUnit and 17 Robolectric (real Android context
-simulated: SharedPreferences, notification channel, boot receiver, accessibility).
+**70 unit tests** in total: 52 pure JUnit and 18 Robolectric (real Android context
+simulated: SharedPreferences, notification channel, boot receiver, accessibility, branding).
 Robolectric is used only on the test side (`testImplementation`), with
 `android.useAndroidX=true` required by its classpath: **none of these libraries enters
 the APK**.
@@ -515,7 +529,7 @@ Prerequisites: JDK 17 or later (tested with JDK 21), Android SDK with platform
 ```powershell
 .\gradlew.bat assembleRelease        # minified release APK (R8): app/build/outputs/apk/release/app-release.apk
 .\gradlew.bat assembleDebug          # debug variant: app/build/outputs/apk/debug/app-debug.apk
-.\gradlew.bat testDebugUnitTest      # 69 unit tests (JUnit + Robolectric)
+.\gradlew.bat testDebugUnitTest      # 70 unit tests (JUnit + Robolectric)
 .\gradlew.bat lintDebug              # lint analysis
 ```
 
@@ -585,25 +599,26 @@ without the key, no further update is possible.
 
 | Check | Result |
 |---|---|
-| `testDebugUnitTest` | **69 tests, 0 failures** — pure JUnit (52): `SpeedCalculatorTest` 12, `SpeedFormatterTest` 9, `AppPrefsTest` 3, `SecurityHygieneTest` 3, `OverlayGeometryTest` 5, `OverlayDragStateTest` 5, `GraphBufferTest` 7, `OverlayEnableFlowTest` 5, `BootStartPolicyTest` 3; Robolectric (17): `AppPrefsRobolectricTest` 4, `BootReceiverTest` 5, `CheckableCardLayoutTest` 4, `NotificationFactoryTest` 4 |
-| `lintDebug` / `lintVitalRelease` | **0 errors**; 9 remaining non-blocking warnings, unchanged in 1.8, 1.8.1 and 1.9.0 (reading the `status_bar_height` system resource to position the pill, pill inflation without a parent, nested weights in notification layouts, monochrome icon declared only in v33) — the “unused `card` color”, “unused `overlay_bg` color” and “10 sp badge” warnings were fixed in 1.6 |
-| `assembleRelease` (R8 + resource shrinking) | **OK** with `compileSdk`/`targetSdk` **36** (Android 16) — 1.9.0 APK of **76,457 bytes** (`versionCode=11`, `versionName=1.9.0`, non-debuggable) |
+| `testDebugUnitTest` | **70 tests, 0 failures** — pure JUnit (52): `SpeedCalculatorTest` 12, `SpeedFormatterTest` 9, `AppPrefsTest` 3, `SecurityHygieneTest` 3, `OverlayGeometryTest` 5, `OverlayDragStateTest` 5, `GraphBufferTest` 7, `OverlayEnableFlowTest` 5, `BootStartPolicyTest` 3; Robolectric (18): `AppPrefsRobolectricTest` 4, `BootReceiverTest` 5, `CheckableCardLayoutTest` 4, `NotificationFactoryTest` 4, `BrandingTest` 1 |
+| `lintDebug` / `lintVitalRelease` | **0 errors**; 9 remaining non-blocking warnings, unchanged in 1.8, 1.8.1, 1.9.0 and 1.9.1 (reading the `status_bar_height` system resource to position the pill, pill inflation without a parent, nested weights in notification layouts, monochrome icon declared only in v33) — the “unused `card` color”, “unused `overlay_bg` color” and “10 sp badge” warnings were fixed in 1.6 |
+| `assembleRelease` (R8 + resource shrinking) | **OK** with `compileSdk`/`targetSdk` **36** (Android 16) — 1.9.1 APK of **76,793 bytes** (`versionCode=12`, `versionName=1.9.1`, non-debuggable) |
 | Signature (`apksigner verify --verbose --print-certs`) | **OK**, schemes **v2 = true and v3 = true** (v1 = false); `CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR`; certificate SHA-256 `cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91` |
 | Alignment (`zipalign -c -P 16 4`) | **OK** |
-| Permissions of the final APK | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`, `HIDE_OVERLAY_WINDOWS`, `fr.debitreseau.indicateur.permission.INTERNAL_STATE` (signature) — no network permission; unchanged in 1.8, 1.8.1 and 1.9.0 |
-| Hardened manifest (1.8, unchanged in 1.8.1 and 1.9.0) | `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` present; `BootReceiver exported=false`; `SpeedService exported=false`; `MainActivity exported=true` (launcher only); 0 providers; non-debuggable; `HIDE_OVERLAY_WINDOWS` declared; no dangerous attribute (`debuggable`, `testOnly`, `usesCleartextTraffic`, `grantUriPermissions`, `requestLegacyExternalStorage`, `directBootAware` absent); unchanged since 1.5 |
+| Permissions of the final APK | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`, `HIDE_OVERLAY_WINDOWS`, `fr.debitreseau.indicateur.permission.INTERNAL_STATE` (signature) — no network permission; unchanged in 1.8, 1.8.1, 1.9.0 and 1.9.1 |
+| Hardened manifest (1.8, unchanged in 1.8.1, 1.9.0 and 1.9.1) | `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` present; `BootReceiver exported=false`; `SpeedService exported=false`; `MainActivity exported=true` (launcher only); 0 providers; non-debuggable; `HIDE_OVERLAY_WINDOWS` declared; no dangerous attribute (`debuggable`, `testOnly`, `usesCleartextTraffic`, `grantUriPermissions`, `requestLegacyExternalStorage`, `directBootAware` absent); unchanged since 1.5 |
 | Lock screen (1.4) | Channel `debit_reseau_indicateur_v3` + notification in `VISIBILITY_PRIVATE`; old `v1`/`v2` channels deleted on start |
-| Anti-tapjacking (1.5) | API 31+: `window.setHideOverlayWindows(true)` + normal permission `HIDE_OVERLAY_WINDOWS`; API 26–30: `filterTouchesWhenObscured="true"` on the root and the interactive controls (**12 occurrences** in `activity_main.xml`, unchanged in 1.8.1 and 1.9.0) |
+| Anti-tapjacking (1.5) | API 31+: `window.setHideOverlayWindows(true)` + normal permission `HIDE_OVERLAY_WINDOWS`; API 26–30: `filterTouchesWhenObscured="true"` on the root and the interactive controls (**12 occurrences** in `activity_main.xml`, unchanged in 1.8.1, 1.9.0 and 1.9.1) |
 | Confined pill (1.5) | `OverlayGeometry.verticalBounds()`: bounds between the bottom of the status bar/notch and the top of the navigation bar (placement, drag, remembered position, rotation) |
-| Offensive reconnaissance of the APK (1.9.0) | 42 entries, a single `classes.dex` (45,632 bytes, 568 extracted strings): **0 secret / URL / token / key / test class / WebView / native code**; contains “Pouls” and no former brand string; no occurrence of Robolectric, AndroidX Test or JUnit in the archive; no `keystore`, `.jks`, `.properties` (apart from Gradle metadata), nor R8 mapping in the archive; no native library; `CheckableCardLayout` and `SpeedGraphView` kept in `aapt_rules.txt` for XML inflation |
+| Offensive reconnaissance of the APK (1.9.1) | 42 entries, a single `classes.dex` (46,320 bytes, 576 extracted ASCII strings): **0 secret / URL / token / key / test class / WebView / native code** (9 base64-like regex hits reviewed as class descriptors, not secrets); no former brand string and no literal “Pouls” in the DEX — the pill title now resolves `R.string.app_name`, and the resource table contains “Pouls”; no occurrence of Robolectric, AndroidX Test, JUnit or WebView in the archive; no `keystore`, `.jks`, `.properties` (apart from Gradle metadata), nor R8 mapping in the archive; no native library; `CheckableCardLayout` and `SpeedGraphView` kept in `aapt_rules.txt` for XML inflation |
 | 1.6 optimizations | `PendingIntent` and notification action cached (no more rebuilding per update), pill drag bounds computed once per gesture, text written only when it changes, allocation-free graph drawing in `onDraw()`, 2 unused resources removed |
 | 1.7 redesign and effects | Pastel “soft slate” palette (text contrast ≥ 4.5:1), 15×15 mosaic icon (225 cubes, 41 shades) + 22 beveled cubes + dedicated monochrome layer; opening effects on cold launch only, disabled if system animations are off, pulse stopped in `onPause()`, allocation-free graph in `onDraw()`, no new permission |
 | 1.8 ergonomics and accessibility | “Notification de débit” card first, header badge driven by the real state (pulsing dot only when active and visible), 3 `CheckableCardLayout` cards (switch role, `isChecked`, `stateDescription` “Activé”/“Désactivé” API 30+, full `contentDescription`, visual `Switch` hidden from accessibility), segments ≥ 48 dp without `singleLine` + spoken descriptions and selected state, persistent permission messages (Toasts kept), “Mesure…” before the first reading, 12 sp micro-labels, `dimens.xml` / `values-sw600dp` tokens, “Avancé” section, collapsible notes; tests raised to 69 in 1.8.1 (0 failures), lint 0 errors / 9 warnings unchanged; no new permission, manifest unchanged |
 | 1.8.1 internal refactoring | `NotificationFactory` (channel + notification, day/night colors in resources), `IndicatorController`/`BootStartPolicy`, `OverlayEnableFlow` (single start after notification permission), `OverlayGeometry`/`OverlayDragState`, `GraphBuffer`, `PreviewController`, `bindCheckableCard`; `indicatorRequested` with `"enabled"` key kept; Robolectric as a test dependency only (0 classes in the APK); no functional, permission, manifest or signature change |
 | 1.9.0 branding release | Display-name only: launcher label, notification title, floating-pill window title, app header/subtitle/footer and showcase site become **Pouls** (“Le pouls de votre réseau” / “The pulse of your network”); package `fr.debitreseau.indicateur`, namespace, theme name, preferences file, notification channel IDs, `INTERNAL_STATE` permission, 7 permissions, hardened manifest, 12 `filterTouchesWhenObscured` attributes, signing key/certificate subject and 69 tests unchanged; no functional change |
-| Dynamic pentest tool | `tools/pentest-adb.ps1` (expected version 1.9.0): PowerShell syntax validated (0 errors), clean exit without a device (code 2); T01–T09 ready to run |
-| Distribution checksums | `dist/SHA256SUMS.txt`: APK 1.9.0 + certificate + subject + v2/v3 schemes |
-| SHA-256 of `dist/Pouls-1.9.0.apk` | `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45` |
+| 1.9.1 review corrections | Full SHA-256 in both showcase heroes; canonical language-switch URLs (`fr/` and `../`); French glossary aligned to “pastille flottante”; overlay title uses `getString(R.string.app_name)`; footer uses `R.string.footer` (`Version %1$s`) filled from `PackageManager` `versionName`; `NotificationFactoryTest` asserts literal “Pouls”; new `BrandingTest` (1 Robolectric test); `tools/check_showcase.py` validates section parity, local links/assets, canonical switches and APK/SHA-256 parity; 70 tests (0 failures), lint 0 errors / 9 warnings unchanged; same package, 7 permissions, manifest, 12 anti-tapjacking attributes, signing key and certificate subject; no functional or security-model change |
+| Dynamic pentest tool | `tools/pentest-adb.ps1` (expected version 1.9.1): PowerShell syntax validated (0 errors), clean exit without a device (code 2); T01–T09 ready to run |
+| Distribution checksums | `dist/SHA256SUMS.txt`: APK 1.9.1 + certificate + subject + v2/v3 schemes |
+| SHA-256 of `dist/Pouls-1.9.1.apk` | `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684` |
 | Audit and pentest | Full reports in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md): campaign 1 (SEC-01 to SEC-07), **aggressive pentest** (section 8: SEC-08 to SEC-14, CVSS severities, 1.5 fixes) — **0 critical or high vulnerability** |
 
 **Tests on a real device** (Samsung Galaxy A15 5G, SM-A156U1, Android 15 / One UI 7,
@@ -619,7 +634,7 @@ via wireless debugging):
   every second (`↓ 134 Ko/s · ↑ 2,4 Ko/s` → `↓ 248 Ko/s · ↑ 5,6 Ko/s` →
   `↓ 1,2 Mo/s · ↑ 23,4 Ko/s`). The small `↓↑` icon is visible in the status bar,
   to the right of the time. App screen verified in dark theme (old 1.0/1.1 layout).
-- **Versions 1.2 to 1.9.0**: built, tested (69 tests in 1.8.1 and 1.9.0) and analyzed (lint, signature,
+- **Versions 1.2 to 1.9.1**: built, tested (69 tests in 1.8.1 and 1.9.0, 70 in 1.9.1) and analyzed (lint, signature,
   permissions, manifest, content, decompilation) successfully. **Not yet installed on the
   phone**: wireless debugging pairing failed (expired pairing codes, TLS connection
   refused) at delivery time. Still to be validated on the device: the rendering of the
@@ -647,15 +662,19 @@ via wireless debugging):
   “Pouls”, app header “Pouls” and subtitle “Le pouls de votre réseau”, notification title
   “Pouls”, floating-pill window title “Pouls”, footer “Version 1.9.0”; the update installs
   over 1.8.1 with the same signing key.
+- **1.9.1 non-regression** (review corrections): the full SHA-256 is visible in both heroes,
+  language switches point to canonical `fr/` and `../`, French labels use “pastille flottante”,
+  the pill title resolves to “Pouls”, the footer displays “Version 1.9.1” read from the
+  installed package, and the update installs over 1.9.0 with the same signing key.
 - The emulator in this environment cannot start (no hypervisor driver, no administrator
   rights); visual tests go through the real phone.
 
 ## Troubleshooting
 
-- **Cannot install 1.9.0 over 1.0, 1.1 or 1.2** (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`
+- **Cannot install 1.9.1 over 1.0, 1.1 or 1.2** (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`
   or “App not installed”): the signatures differ (debug key → dedicated release key).
-  Uninstall the old version, then install 1.9.0. Subsequent updates
-  (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0 and later) will work normally, without uninstalling.
+  Uninstall the old version, then install 1.9.1. Subsequent updates
+  (1.3/1.4/1.5/1.6/1.7/1.8/1.8.1 → 1.9.0 → 1.9.1 and later) will work normally, without uninstalling.
 - **Speeds do not appear on the lock screen**: this is intentional (`v3` channel and
   `VISIBILITY_PRIVATE` notification). The system shows hidden content while the phone is
   locked; the values return as soon as it is unlocked.

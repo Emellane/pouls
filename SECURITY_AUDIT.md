@@ -8,9 +8,9 @@
 | | |
 |---|---|
 | **Engagement type** | Defensive security audit (white-box “pentest”): code review, release APK analysis, attack surface mapping, fixes, re-verification |
-| **Date** | December 20, 2026 (audit and pentest); updates on December 22, 2026 (version 1.6), December 23, 2026 (versions 1.7, 1.8 and 1.8.1) and December 24, 2026 (version 1.9.0) |
+| **Date** | December 20, 2026 (audit and pentest); updates on December 22, 2026 (version 1.6), December 23, 2026 (versions 1.7, 1.8 and 1.8.1), December 24, 2026 (version 1.9.0) and December 25, 2026 (version 1.9.1) |
 | **Audited target** | `fr.debitreseau.indicateur` version **1.2** (versionCode 3, 55,137 bytes, SHA-256 `25C9E70070ECE4FF79B4CA1B46D0FBB19C8D1B2326F82F2EB0A34D07E27837D4`) |
-| **Fixed versions delivered** | **1.3** (versionCode 4, 55,929 bytes, SHA-256 `700BC5AC2D8BA29D7F07310B1A96C11E94D1EBABD1588FBB3CF9F8140C45FF24`): fixes SEC-01 to SEC-04. **1.4** (versionCode 5, 56,229 bytes, SHA-256 `602F4752CE291E9AFEE7870E379C2E8E4DF3AD56DEA5C0DCCD32550E63616ADB`, compileSdk/targetSdk 36): treatment of residual risks (SEC-05, SEC-06, R1, R6, R8). **1.5** (versionCode 6, 61,033 bytes, SHA-256 `71B3FDD0383299E2485290461F42ABA65FB4FB0E66CAEBD1C7456D005EFE88A8`, v2+v3 signature): **aggressive pentest** — fixes SEC-08 to SEC-10 (section 8). **1.6** (versionCode 7, 64,117 bytes, SHA-256 `AD2F93A7BB95038B4FCEDAB923315D822F7CFD5EA4665FC7CF4FFF12152E8001`, v2+v3 signature): visual improvements and optimization, **with no change to the security model** (static checks re-run, section 8.7). **1.7** (versionCode 8, 70,377 bytes, SHA-256 `0E7D99E725DFF1D39F9FEE13FC582CC41C4CB05807830B91C68CFE19962193C6`, v2+v3 signature): pastel “soft slate” visual redesign, cube-mosaic launcher icon and opening effects, **with no change to the security model** (static checks re-run, section 8.8). **1.8** (versionCode 9, 75,253 bytes, SHA-256 `8B2E153C9741D26F2EFA53B8D89F4C79DBDD5DE45EE659CEF1AB3469ACD2DFB8`, v2+v3 signature): ergonomics and accessibility (toggle cards `CheckableCardLayout`, described 48 dp segments, actual status, persistent messages, « Mesure… » (“Measuring…”), `dimens.xml` tokens, collapsible notes), **with no change to the security model** (static checks re-run, section 8.9). **1.8.1** (versionCode 10, 76,437 bytes, SHA-256 `C9F3B8BB7295CAB775DA9AB9743DEF403D31994AB34EE3003A675E130B5DA4A6`, v2+v3 signature): internal refactoring (“wave 2”) — `NotificationFactory` (day/night colors in resources), `IndicatorController`/`BootStartPolicy`, `OverlayEnableFlow`, `OverlayGeometry`/`OverlayDragState`, `GraphBuffer`, `PreviewController`, `bindCheckableCard`, `indicatorRequested` (legacy `"enabled"` key preserved) — **with no functional or security-model change**; 69 tests (Robolectric as a test dependency only, absent from the APK); static checks re-run (section 8.10). **1.9.0** (versionCode 11, 76,457 bytes, SHA-256 `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45`, v2+v3 signature): branding-only release — display name **Pouls** (“Le pouls de votre réseau” / “The pulse of your network”); package `fr.debitreseau.indicateur`, namespace, manifest, permissions, signing key/certificate and 69 tests unchanged, **with no functional or security-model change**; static checks re-run (section 8.11). |
+| **Fixed versions delivered** | **1.3** (versionCode 4, 55,929 bytes, SHA-256 `700BC5AC2D8BA29D7F07310B1A96C11E94D1EBABD1588FBB3CF9F8140C45FF24`): fixes SEC-01 to SEC-04. **1.4** (versionCode 5, 56,229 bytes, SHA-256 `602F4752CE291E9AFEE7870E379C2E8E4DF3AD56DEA5C0DCCD32550E63616ADB`, compileSdk/targetSdk 36): treatment of residual risks (SEC-05, SEC-06, R1, R6, R8). **1.5** (versionCode 6, 61,033 bytes, SHA-256 `71B3FDD0383299E2485290461F42ABA65FB4FB0E66CAEBD1C7456D005EFE88A8`, v2+v3 signature): **aggressive pentest** — fixes SEC-08 to SEC-10 (section 8). **1.6** (versionCode 7, 64,117 bytes, SHA-256 `AD2F93A7BB95038B4FCEDAB923315D822F7CFD5EA4665FC7CF4FFF12152E8001`, v2+v3 signature): visual improvements and optimization, **with no change to the security model** (static checks re-run, section 8.7). **1.7** (versionCode 8, 70,377 bytes, SHA-256 `0E7D99E725DFF1D39F9FEE13FC582CC41C4CB05807830B91C68CFE19962193C6`, v2+v3 signature): pastel “soft slate” visual redesign, cube-mosaic launcher icon and opening effects, **with no change to the security model** (static checks re-run, section 8.8). **1.8** (versionCode 9, 75,253 bytes, SHA-256 `8B2E153C9741D26F2EFA53B8D89F4C79DBDD5DE45EE659CEF1AB3469ACD2DFB8`, v2+v3 signature): ergonomics and accessibility (toggle cards `CheckableCardLayout`, described 48 dp segments, actual status, persistent messages, « Mesure… » (“Measuring…”), `dimens.xml` tokens, collapsible notes), **with no change to the security model** (static checks re-run, section 8.9). **1.8.1** (versionCode 10, 76,437 bytes, SHA-256 `C9F3B8BB7295CAB775DA9AB9743DEF403D31994AB34EE3003A675E130B5DA4A6`, v2+v3 signature): internal refactoring (“wave 2”) — `NotificationFactory` (day/night colors in resources), `IndicatorController`/`BootStartPolicy`, `OverlayEnableFlow`, `OverlayGeometry`/`OverlayDragState`, `GraphBuffer`, `PreviewController`, `bindCheckableCard`, `indicatorRequested` (legacy `"enabled"` key preserved) — **with no functional or security-model change**; 69 tests (Robolectric as a test dependency only, absent from the APK); static checks re-run (section 8.10). **1.9.0** (versionCode 11, 76,457 bytes, SHA-256 `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45`, v2+v3 signature): branding-only release — display name **Pouls** (“Le pouls de votre réseau” / “The pulse of your network”); package `fr.debitreseau.indicateur`, namespace, manifest, permissions, signing key/certificate and 69 tests unchanged, **with no functional or security-model change**; static checks re-run (section 8.11). **1.9.1** (versionCode 12, 76,793 bytes, SHA-256 `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684`, v2+v3 signature): maintenance release with the review corrections — full SHA-256 in both showcase heroes, canonical language-switch URLs, aligned French “pastille flottante” glossary, overlay title from `R.string.app_name`, footer version from the installed `versionName`, `BrandingTest` and the showcase/checksum checker; package `fr.debitreseau.indicateur`, namespace, manifest, 7 permissions, signing key/certificate and 12 anti-tapjacking attributes unchanged, 70 tests, **no change to the security model**; static checks re-run (section 8.12). |
 | **Context** | User's personal application, installed on their own phone (Samsung Galaxy A15 5G, Android 15). Tests authorized, strictly limited to this application and this device. |
 | **Excluded scope** | Server/web, third-party accounts, other applications on the phone, home Wi-Fi network. |
 
@@ -38,16 +38,17 @@ hygiene risk from the troubleshooting setup was eliminated (SEC-07):
 
 **Audit limitation**: dynamic tests on the phone (intrusion attempts via ADB from a third-party
 application or a shell) could not be carried out: wireless debugging pairing failed at the time
-of the audit. Verification of versions 1.3 through 1.9.0 is therefore **static** (source code,
+of the audit. Verification of versions 1.3 through 1.9.1 is therefore **static** (source code,
 merged manifest, APK, signature, lint, unit tests, decompilation); the dynamic campaign is
 provided in Appendix C and automated by `tools/pentest-adb.ps1`, ready to be run as soon as an
 ADB connection is restored. Version 1.6 is a visual and performance update, version 1.7 a visual
 redesign (pastel palette, mosaic icon, opening effects), version 1.8 an ergonomics and
 accessibility update (`CheckableCardLayout` view, TalkBack semantics, persistent messages) and
-version 1.8.1 an internal refactoring (no visible functional change), and version 1.9.0 a
-display-name-only branding release (**Pouls**): in every case the security model is unchanged
-(same permissions, same manifest, same key) and the static checks were re-run
-(sections 8.7, 8.8, 8.9, 8.10 and 8.11).
+version 1.8.1 an internal refactoring (no visible functional change), version 1.9.0 a
+display-name-only branding release (**Pouls**) and version 1.9.1 a maintenance release with
+review corrections: in every case the security model is unchanged (same permissions, same
+manifest, same key) and the static checks were re-run (sections 8.7, 8.8, 8.9, 8.10, 8.11
+and 8.12).
 
 **Campaign 2 — aggressive pentest (section 8)**: a second, offense-oriented campaign
 (APK extraction/decompilation, secret hunting in the DEX, enumeration of entry points, Intent
@@ -92,7 +93,7 @@ signature without the v3 scheme (informational) — **all fixed in version 1.5**
    `aapt2 dump badging / permissions / xmltree`, `apksigner verify --verbose --print-certs`,
    `zipalign -c`.
 3. Android Lint static analysis (`lintDebug`, `lintVitalRelease`).
-4. JVM unit tests (69 tests in 1.9.0: pure JUnit and Robolectric, the latter as a test dependency
+4. JVM unit tests (70 tests in 1.9.1, 69 in 1.9.0: pure JUnit and Robolectric, the latter as a test dependency
    only) for calculation logic, formatting, preferences, geometry, graph, permissions,
    notification and accessibility.
 5. Mapping of entry points (exported components, `PendingIntent`, broadcasts,
@@ -375,7 +376,7 @@ and 1.4 have not yet been installed on the phone.
 ### Details of R8 treatment — distribution fingerprints
 
 `dist/SHA256SUMS.txt` contains: the SHA-256 fingerprint of the latest delivered version
-(`Pouls-1.9.0.apk`, `F45AB3B951A26C18F88B2E2F6DEBBB50EA5F21B0F6A648D245406367573F9C45`),
+(`Pouls-1.9.1.apk`, `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684`),
 the certificate SHA-256 fingerprint (`cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91`),
 the certificate subject and the verification command (`Get-FileHash`). Anyone receiving the APK
 through another channel can therefore verify its integrity and authenticity before installing
@@ -658,6 +659,43 @@ surface; no functional or security-model change.**
 **Conclusion**: 1.9.0 is a signed branding update, installable over 1.8.1 with the same key, with
 no new attack surface, permission, component or dependency; **0 critical or high vulnerability**.
 
+### 8.12 Verification of version 1.9.1 (review corrections)
+
+Version 1.9.1 is a **maintenance release** that applies the review corrections to the
+branding release: the full SHA-256 is displayed in both showcase heroes (so the clipboard
+fallback can copy it), language-switch links use the canonical `fr/` and `../` URLs, French
+glossary wording is aligned to “pastille flottante”, the floating-pill window title comes
+from `R.string.app_name`, the footer version is built from the installed `versionName` via
+`R.string.footer` (`Version %1$s`), `NotificationFactoryTest` asserts the literal “Pouls”,
+`BrandingTest` guards brand/footer/manifest/overlay consistency, and `tools/check_showcase.py`
+validates section parity, local links/assets, language switches and APK/checksum parity.
+The package `fr.debitreseau.indicateur`, namespace, theme name, preferences file,
+notification channel IDs, `INTERNAL_STATE` permission, manifest, 7 permissions, 12
+`filterTouchesWhenObscured` attributes and release signing key/certificate are unchanged.
+**No new component, permission, dependency, network access or other attack surface; no
+change to the security model.**
+
+| Verification | Result |
+|---|---|
+| Unit tests (`testDebugUnitTest`) | **70 tests, 0 failures** (52 pure JUnit + 18 Robolectric; new `BrandingTest` 1 Robolectric test) |
+| Lint (`lintDebug`, `lintVitalRelease`) | **0 errors**; 9 non-blocking warnings, unchanged (same IDs: `NestedWeights` ×4, `MonochromeLauncherIcon` ×2, `InternalInsetResource`, `InflateParams`, `DiscouragedApi`) |
+| Release APK | **76,793 bytes**; `versionCode=12`, `versionName=1.9.1`, `minSdk=26`, `targetSdk=36`, non-debuggable, launcher label `Pouls` |
+| Signature | v2 = **true**, v3 = **true**, v1 = false; certificate unchanged `cb35d6b0df972b3a466c77f56b1598745803c9f7d85469223c7a1a9b5db87d91`; subject `CN=Debit Reseau, OU=Sideload, O=Debit Reseau, L=Personnel, C=FR` (historical identifiers kept unchanged) |
+| Alignment | `zipalign -c -P 16 4` OK |
+| SHA-256 of APK 1.9.1 | `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684` |
+| Permissions | identical to 1.9.0 (7 permissions of which 1 is signature-defined: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`, `HIDE_OVERLAY_WINDOWS`, `INTERNAL_STATE`); no network permission |
+| Manifest | identical (`allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules`, `BootReceiver`/`SpeedService` `exported=false`, `MainActivity exported=true`, signature-level `INTERNAL_STATE`, `HIDE_OVERLAY_WINDOWS`), 0 providers, non-debuggable |
+| Anti-tapjacking | 12 `filterTouchesWhenObscured="true"` attributes unchanged in `activity_main.xml`; `setHideOverlayWindows(true)` API 31+ unchanged |
+| Offensive reconnaissance | 42 entries, a single `classes.dex` of 46,320 bytes (576 extracted ASCII strings): **0 secret, URL, token, key or embedded certificate**; no former brand string and no literal “Pouls” in the DEX — the overlay title now resolves `R.string.app_name`, while the resource table contains “Pouls” and `Version %1$s`; no native library, no Robolectric/JUnit/AndroidX Test/WebView class in the archive; no `keystore`/`.jks`/R8 mapping (only `META-INF/.../app-metadata.properties`); `aapt_rules.txt` retains `CheckableCardLayout` and `SpeedGraphView` for XML inflation; 9 base64-like regex hits reviewed as class descriptors, not secrets |
+| Test dependencies | unchanged from 1.8.1 (`testImplementation` only); **0 occurrences** of Robolectric, AndroidX Test or JUnit in the DEX or APK |
+| Showcase checker | `python tools\check_showcase.py` → `SHOWCASE_OK`: 16 shared section ids, local links/assets, canonical language switches and APK/checksum consistency verified; EN/FR iframe layout checked from 280 to 1440 px with no horizontal overflow |
+| Distribution | `dist/Pouls-1.9.1.apk` and `docs/download/Pouls-1.9.1.apk`; 1.9.0 APK removed from both local distribution folders (remote 1.9.0 release unchanged); `dist/SHA256SUMS.txt` and `docs/download/SHA256SUMS.txt` updated (APK 1.9.1 + unchanged certificate); showcase screenshots regenerated with 1.9.1 version strings |
+| Fingerprints | `dist/SHA256SUMS.txt` updated (APK 1.9.1 + certificate) |
+
+**Conclusion**: 1.9.1 is a signed maintenance update, installable over 1.9.0 with the same
+key, with no new attack surface, permission, component or dependency; **0 critical or high
+vulnerability**.
+
 ## Appendix A — Files modified by the fixes (1.2 → 1.3)
 
 | File | Change |
@@ -789,12 +827,30 @@ no new attack surface, permission, component or dependency; **0 critical or high
 | `tools/pentest-adb.ps1` | Expected version 1.9.0 and Pouls display name in comments/report header; package and ADB commands unchanged |
 | `README.md`, `SECURITY_AUDIT.md` | 1.9.0 branding, repository rename (`Emellane/pouls`), section 8.11, appendices, changelog and verification tables |
 
+### Review corrections (1.9.0 → 1.9.1)
+
+| File | Change |
+|---|---|
+| `app/build.gradle.kts` | Version 1.9.1 (code 12); no dependency change |
+| `app/src/main/java/.../SpeedService.kt` | Floating-pill overlay window title uses `getString(R.string.app_name)` instead of the literal “Pouls” (window title only) |
+| `app/src/main/java/.../MainActivity.kt`, `app/src/main/res/layout/activity_main.xml` | `footer` TextView identified and filled from `PackageManager` `versionName` via `R.string.footer` |
+| `app/src/main/res/values/strings.xml` | Footer template `Sans publicité · Sans accès Internet · Version %1$s` (version supplied at runtime); no other UI string changed |
+| `app/src/test/java/.../NotificationFactoryTest.kt` | Asserts literal notification title “Pouls” |
+| `app/src/test/java/.../BrandingTest.kt` | **New**: 1 Robolectric test checking brand strings, dynamic footer/version consistency, manifest label and overlay title source |
+| `docs/index.html`, `docs/fr/index.html` | 1.9.1 current version, APK links, size, full SHA-256 in both heroes, canonical language-switch URLs, aligned FR terminology, new 1.9.1 changelog entry, 70-test stat; historical 1.9.0 entry preserved |
+| `docs/screenshots/app-main.png`, `docs/screenshots/design-preview.png` | Regenerated mockups with version 1.9.1 |
+| `dist/Pouls-1.9.1.apk`, `docs/download/Pouls-1.9.1.apk` | New signed release APK (76,793 bytes, SHA-256 `8826DBE79B095B087DFC2449A3E894C262A5B9EB22BA99763D4AFF15A97D0684`); 1.9.0 APK removed from both local distribution folders |
+| `dist/SHA256SUMS.txt`, `docs/download/SHA256SUMS.txt` | Fingerprints updated (APK 1.9.1 + unchanged certificate and backup record) |
+| `tools/pentest-adb.ps1` | Expected version 1.9.1 |
+| `tools/check_showcase.py` | **New**: standard-library checker for shared section ids, local links/assets, canonical language switches and APK/SHA-256 parity |
+| `README.md`, `SECURITY_AUDIT.md` | 1.9.1 documentation, section 8.12, appendices, changelog and verification tables |
+
 ## Appendix B — Reproducible static analysis commands
 
 ```powershell
 $bt = "$env:ANDROID_HOME\build-tools\36.0.0"
 $az = "$env:ANDROID_HOME\cmdline-tools\latest\bin\apkanalyzer.bat"
-$apk = "dist\Pouls-1.9.0.apk"
+$apk = "dist\Pouls-1.9.1.apk"
 
 & "$bt\aapt2.exe" dump badging $apk
 & "$bt\aapt2.exe" dump permissions $apk
@@ -812,7 +868,7 @@ Prerequisite: `adb connect <ip>:<port>` (paired wireless debugging) or USB. Each
 
 **Automation**: `powershell -ExecutionPolicy Bypass -File tools\pentest-adb.ps1` (option
 `-Serial <ip>:<port>`) runs tests T01–T09 — the dynamic equivalent of D1–D5, D7–D9, D12 and
-D14 — and writes its report to `tools\pentest-results.txt`. Version 1.9.0 must be installed and
+D14 — and writes its report to `tools\pentest-results.txt`. Version 1.9.1 must be installed and
 the indicator enabled for T07/T09.
 
 | # | Test | Command | Expected |
@@ -823,10 +879,10 @@ the indicator enabled for T07/T09.
 | D4 | Spoofing the internal state broadcast (API < 33) | `adb shell am broadcast -p fr.debitreseau.indicateur -a fr.debitreseau.indicateur.action.STATE_CHANGED` | Not received (signature permission required) |
 | D5 | Reading the application data | `adb shell run-as fr.debitreseau.indicateur cat shared_prefs/debit_reseau_prefs.xml` | Denied (`run-as`: APK not debuggable) |
 | D6 | ADB backup | `adb backup -f backup.ab fr.debitreseau.indicateur` | No data (backup disabled); the file does not contain the application |
-| D7 | Attributes of the installed package | `adb shell dumpsys package fr.debitreseau.indicateur \| Select-String "versionName\|versionCode\|flags=\|legacyNativeLibraryDir"` | `versionName=1.9.0`, `versionCode=11`, no `DEBUGGABLE` |
+| D7 | Attributes of the installed package | `adb shell dumpsys package fr.debitreseau.indicateur \| Select-String "versionName\|versionCode\|flags=\|legacyNativeLibraryDir"` | `versionName=1.9.1`, `versionCode=12`, no `DEBUGGABLE` |
 | D8 | Effective permissions | `adb shell dumpsys package fr.debitreseau.indicateur \| Select-String "granted=true"` | Only the listed permissions (including `SYSTEM_ALERT_WINDOW` only if enabled by the user) |
 | D9 | Reboot | Reboot the phone then `adb shell dumpsys activity services fr.debitreseau.indicateur \| Select-String isForeground` | Service restarted if the indicator was active (validates `BootReceiver exported=false`) |
-| D10 | Persistence after update | `adb install -r dist\Pouls-1.9.0.apk` (after uninstalling any debug version 1.0–1.2) | Installation OK with the dedicated key; then try `adb install -r` of a later version (1.9.1+) signed with the same key: accepted without uninstalling |
+| D10 | Persistence after update | `adb install -r dist\Pouls-1.9.1.apk` (after uninstalling any debug version 1.0–1.2) | Installation OK with the dedicated key; then try `adb install -r` of a later version (1.9.2+) signed with the same key: accepted without uninstalling |
 | D11 | No residual HTTP server | `Get-Process python -ErrorAction SilentlyContinue` / `Test-NetConnection 192.0.2.11 -Port 8765` | No active installation server |
 | D12 | Notification visibility | `adb shell dumpsys notification --noredact \| Select-String "debit_reseau_indicateur\|vis=\|mVisibility"` | Channel `debit_reseau_indicateur_v3`; notification `vis=PRIVATE` (content hidden on the lock screen); old `v1`/`v2` channels marked deleted (`mDeleted=true`) |
 | D13 | Anti-tapjacking | Open the application screen with a third-party pill displayed, then `adb shell dumpsys window windows \| Select-String "HIDE_NON_SYSTEM_OVERLAY\|fr.debitreseau"` | The `MainActivity` window carries the non-system overlay hiding flag; third-party overlays (and the pill) do not cover the application screen |
